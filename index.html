@@ -1,0 +1,3977 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1019" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest-mobile.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/app-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="512x512" href="./assets/app-icon-512.png" />
+  <title>Mao Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font: "Zen Maru Gothic", "Noto Sans TC", "Noto Sans JP", sans-serif;
+      --glass: rgba(24, 14, 22, 0.72);
+      --glass-strong: rgba(20, 12, 19, 0.88);
+      --border: rgba(255, 200, 188, 0.36);
+      --sakura: #ffb7c5;
+      --vermilion: #e85d4a;
+      --gold: #ffe0a8;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: #140d14;
+      color: #fff8f5;
+      font-family: var(--font);
+      overscroll-behavior: none;
+      touch-action: manipulation;
+    }
+
+    /* Fullscreen Background */
+    #bg {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 0.45s ease, filter 1.2s ease;
+    }
+
+    /* Real-Time Time-of-Day Sky Tint Overlay */
+    #time-tint {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      transition: background 1.2s ease;
+    }
+
+    /* Polaroid Shutter Flash for Peace-Sign Pose */
+    #shutter-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      pointer-events: none;
+      opacity: 0;
+      background: #fff9fc;
+    }
+    #shutter-flash.snap {
+      animation: shutterSnap 0.36s ease-out;
+    }
+    @keyframes shutterSnap {
+      0% { opacity: 0; }
+      18% { opacity: 0.78; }
+      100% { opacity: 0; }
+    }
+
+    /* 60 FPS Seasonal Background FX Layer (behind Live2D) */
+    #bg-fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Live2D Canvas */
+    #stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      touch-action: none;
+    }
+
+    /* Sakura Particle Layer */
+    #sakura {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      left: 12px;
+      right: 12px;
+      z-index: 20;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .topbar > * { pointer-events: auto; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff6f2;
+      box-shadow: 0 4px 16px rgba(10, 4, 10, 0.35);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 8px #ef4444;
+      transition: all 0.25s;
+    }
+    .dot.ok {
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      color: #fff6f2;
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(10, 4, 10, 0.35);
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s;
+    }
+    .icon-btn:active {
+      transform: scale(0.92);
+      background: rgba(232, 93, 74, 0.45);
+    }
+    .icon-btn.eye-active {
+      border-color: rgba(52, 211, 153, 0.8);
+      background: rgba(16, 120, 88, 0.62);
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
+    }
+    .icon-btn.eye-locked {
+      border-color: rgba(255, 183, 197, 0.95);
+      background: rgba(232, 93, 120, 0.72);
+      box-shadow: 0 0 16px rgba(255, 150, 180, 0.72);
+    }
+    .icon-btn.eye-smug {
+      border-color: rgba(255, 224, 140, 0.95);
+      background: rgba(217, 138, 36, 0.74);
+      box-shadow: 0 0 16px rgba(255, 200, 90, 0.72);
+    }
+
+    /* Bottom Area: Subtitle + Thumb Dock */
+    .bottom-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      padding: 0 14px calc(14px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .bottom-wrap > * { pointer-events: auto; }
+
+    /* Galgame Subtitle Card */
+    .subtitle-card {
+      position: relative;
+      background: linear-gradient(135deg, rgba(28, 15, 25, 0.78) 0%, rgba(50, 22, 34, 0.72) 100%);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(255, 200, 188, 0.48);
+      border-radius: 18px;
+      padding: 16px 18px 14px;
+      box-shadow: 0 10px 30px rgba(12, 4, 10, 0.5), inset 0 1px 0 rgba(255, 232, 226, 0.3);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.55s ease;
+      max-height: 28dvh;
+      overflow-y: auto;
+    }
+    .subtitle-card.hidden {
+      opacity: 0;
+      transform: translateY(14px) scale(0.95);
+      filter: blur(6px);
+      pointer-events: none;
+    }
+    .speaker-tag {
+      display: inline-block;
+      margin-bottom: 6px;
+      padding: 2px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e85d4a 0%, #f08a9d 100%);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      box-shadow: 0 2px 8px rgba(232, 93, 74, 0.4);
+    }
+    #subtitle-text {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.58;
+      color: #fff9f6;
+      text-shadow: 0 1px 6px rgba(16, 4, 10, 0.75);
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+    }
+
+    /* Optional Text Input Row */
+    .text-bar {
+      display: none;
+      gap: 8px;
+      align-items: center;
+      background: var(--glass-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 8px 10px;
+    }
+    .text-bar.open { display: flex; }
+    #text-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff8f5;
+      font-family: var(--font);
+      font-size: 15px;
+      padding: 6px 6px;
+      user-select: text;
+    }
+    #text-input::placeholder { color: rgba(255, 224, 218, 0.5); }
+    .send-btn {
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #e85d4a 0%, #d94a64 100%);
+      color: #fff;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Thumb Control Dock */
+    .dock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 6px 0 2px;
+    }
+    .dock-side {
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #ffe8d6;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(10, 4, 10, 0.4);
+      cursor: pointer;
+    }
+    .dock-side:active { transform: scale(0.92); }
+
+    .mic-btn {
+      min-width: 156px;
+      height: 56px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(167, 243, 208, 0.55);
+      background: linear-gradient(135deg, rgba(47, 184, 134, 0.9) 0%, rgba(26, 138, 106, 0.9) 100%);
+      color: #fff;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(34, 160, 118, 0.42);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mic-btn.recording {
+      border-color: rgba(255, 196, 196, 0.75);
+      background: linear-gradient(135deg, #ef4444 0%, #c81e45 100%);
+      box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.26), 0 8px 24px rgba(220, 38, 38, 0.55);
+      animation: pulse 1.2s infinite;
+    }
+    .mic-btn.auto-vad {
+      border-color: rgba(255, 183, 197, 0.85);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.9) 0%, rgba(236, 72, 153, 0.88) 100%);
+      box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.22), 0 8px 24px rgba(168, 85, 247, 0.45);
+    }
+    .mic-btn.auto-vad.speaking {
+      border-color: rgba(255, 224, 168, 0.95);
+      background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+      box-shadow: 0 0 0 8px rgba(244, 63, 94, 0.28), 0 8px 28px rgba(236, 72, 153, 0.65);
+      animation: pulse 0.9s infinite;
+    }
+    .mic-btn:active { transform: scale(0.95); }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25), 0 8px 24px rgba(220, 38, 38, 0.5); }
+      50% { box-shadow: 0 0 0 11px rgba(239, 68, 68, 0.12), 0 8px 28px rgba(220, 38, 38, 0.65); }
+    }
+
+    /* Slide-Up Chat Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 4, 10, 0.52);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 68dvh;
+      z-index: 45;
+      background: rgba(22, 13, 21, 0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1.5px solid var(--border);
+      border-radius: 24px 24px 0 0;
+      transform: translateY(105%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .drawer.open { transform: translateY(0); }
+    .drawer-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255, 200, 188, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      max-width: 86%;
+      padding: 10px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      user-select: text;
+      word-break: break-word;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, rgba(232, 93, 74, 0.85), rgba(196, 60, 86, 0.85));
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.ai {
+      align-self: flex-start;
+      background: rgba(255, 240, 236, 0.1);
+      border: 1px solid rgba(255, 200, 188, 0.22);
+      color: #fff6f2;
+      border-bottom-left-radius: 4px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: calc(62px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      z-index: 60;
+      background: rgba(28, 16, 26, 0.9);
+      border: 1px solid var(--border);
+      color: #fff6f2;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Top-Right Settings Popover (opens beside vertical right rail) */
+    .settings-menu {
+      position: fixed;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      right: 58px;
+      z-index: 58;
+      width: 244px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: rgba(24, 14, 22, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 30px rgba(8, 3, 10, 0.58);
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .settings-menu.open { display: flex; }
+    .settings-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .settings-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255, 224, 214, 0.85);
+      letter-spacing: 0.04em;
+    }
+    .lang-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .lang-opt {
+      padding: 7px 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 200, 188, 0.24);
+      background: rgba(255, 240, 236, 0.07);
+      color: #fff6f2;
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .lang-opt.active {
+      border-color: rgba(255, 183, 197, 0.92);
+      background: linear-gradient(135deg, rgba(232, 93, 74, 0.85) 0%, rgba(217, 74, 100, 0.85) 100%);
+      color: #fff;
+    }
+    .lang-opt:active { transform: scale(0.95); }
+
+    /* User Feedback Modal */
+    .feedback-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 62;
+      background: rgba(10, 4, 12, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .feedback-backdrop.open { display: flex; }
+    .feedback-card {
+      width: 100%;
+      max-width: 340px;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(24, 14, 22, 0.95);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 16px 40px rgba(8, 3, 10, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #fff6f2;
+    }
+    .feedback-input {
+      width: 100%;
+      min-height: 76px;
+      resize: none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 200, 188, 0.32);
+      background: rgba(255, 244, 240, 0.08);
+      color: #fff8f5;
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.5;
+      outline: none;
+      user-select: text;
+    }
+    .feedback-input::placeholder { color: rgba(255, 224, 218, 0.45); }
+    .feedback-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .feedback-count {
+      font-size: 12px;
+      color: rgba(255, 216, 208, 0.72);
+    }
+    .feedback-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .fb-cancel {
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 200, 188, 0.25);
+      background: rgba(255, 240, 236, 0.08);
+      color: #ffe8e0;
+      font-family: var(--font);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .fb-submit {
+      padding: 7px 15px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(135deg, #e85d4a 0%, #d94a64 100%);
+      color: #fff;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fb-submit:disabled { opacity: 0.45; }
+
+    @keyframes screenShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      20% { transform: translate3d(-10px, 5px, 0); }
+      40% { transform: translate3d(10px, -6px, 0); }
+      60% { transform: translate3d(-7px, 4px, 0); }
+      80% { transform: translate3d(7px, -3px, 0); }
+    }
+    body.shaking #stage, body.shaking #bg {
+      animation: screenShake 0.45s ease-in-out;
+    }
+    .msg img.chat-thumb {
+      display: block;
+      max-width: 180px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <img id="bg" src="./bg/kyoto-spring-mobile-hd.jpg" alt="background" />
+  <div id="time-tint"></div>
+  <canvas id="bg-fx"></canvas>
+  <canvas id="stage"></canvas>
+  <canvas id="sakura"></canvas>
+  <div id="shutter-flash"></div>
+
+  <!-- Top Floating Controls -->
+  <div class="topbar">
+    <div class="pill" id="status-pill">
+      <span class="dot" id="ws-dot"></span>
+      <span id="status-text">接続中…</span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-season" title="京都の四季背景を切替">🌸</button>
+      <button class="icon-btn" id="btn-eye" title="視線トラッキング">👁️</button>
+      <button class="icon-btn" id="btn-chat" title="トーク履歴">💬</button>
+      <button class="icon-btn" id="btn-reset" title="位置をリセット">↺</button>
+      <button class="icon-btn" id="btn-settings" title="設定">⚙️</button>
+      <button class="icon-btn" id="btn-feedback" title="フィードバック">📝</button>
+    </div>
+  </div>
+  <div class="settings-menu" id="settings-menu">
+    <div class="settings-section">
+      <div class="settings-title" id="settings-ui-title">🌐 UI 言語</div>
+      <div class="lang-row">
+        <button class="lang-opt" data-group="ui" data-lang="ja">日本語</button>
+        <button class="lang-opt" data-group="ui" data-lang="zh-TW">繁體中文</button>
+        <button class="lang-opt" data-group="ui" data-lang="en">EN</button>
+      </div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-title" id="settings-mao-title">🗣️ Mao の言語</div>
+      <div class="lang-row">
+        <button class="lang-opt" data-group="mao" data-lang="ja">日本語</button>
+        <button class="lang-opt" data-group="mao" data-lang="zh-TW">繁體中文</button>
+        <button class="lang-opt" data-group="mao" data-lang="en">EN</button>
+      </div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-title" id="settings-sub-title">💬 字幕の言語</div>
+      <div class="lang-row">
+        <button class="lang-opt" data-group="sub" data-lang="ja">日本語</button>
+        <button class="lang-opt" data-group="sub" data-lang="zh-TW">繁體中文</button>
+        <button class="lang-opt" data-group="sub" data-lang="en">EN</button>
+      </div>
+    </div>
+    <button class="lang-opt active" id="btn-install-pwa" style="display:none;margin-top:2px;">📲 アプリをインストール</button>
+  </div>
+  <video id="eye-video" autoplay playsinline muted style="position:fixed;top:0;left:0;width:160px;height:120px;opacity:0.001;pointer-events:none;z-index:0;"></video>
+
+  <div id="toast"></div>
+
+  <!-- User Feedback Modal (max 50 chars) -->
+  <div class="feedback-backdrop" id="feedback-backdrop">
+    <div class="feedback-card" id="feedback-card">
+      <div class="feedback-header">
+        <span id="fb-title">📝 ご意見・フィードバック</span>
+      </div>
+      <textarea id="fb-input" class="feedback-input" maxlength="50" placeholder="改善アイデアや感想を50文字以内で…"></textarea>
+      <div class="feedback-footer">
+        <span class="feedback-count" id="fb-count">0 / 50</span>
+        <div class="feedback-actions">
+          <button class="fb-cancel" id="fb-cancel">キャンセル</button>
+          <button class="fb-submit" id="fb-submit" disabled>送信</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Galgame Subtitle + Thumb Controls -->
+  <div class="bottom-wrap">
+    <div class="subtitle-card hidden" id="subtitle-card">
+      <div class="speaker-tag" id="speaker-name">Mao</div>
+      <p id="subtitle-text"></p>
+    </div>
+
+    <div class="text-bar" id="text-bar">
+      <input id="text-input" type="text" placeholder="Maoにメッセージを送る…" autocomplete="off" />
+      <button class="send-btn" id="btn-send">送信</button>
+    </div>
+
+    <div class="dock">
+      <button class="dock-side" id="btn-kbd" title="テキスト入力">⌨️</button>
+      <button class="mic-btn" id="btn-mic">
+        <span id="mic-icon">🎙️</span>
+        <span id="mic-label">タップして話す</span>
+      </button>
+      <button class="dock-side" id="btn-stop" title="会話を中断">✋</button>
+    </div>
+  </div>
+
+  <!-- Slide-Up Chat History Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <div class="drawer" id="drawer">
+    <div class="drawer-header">
+      <span id="drawer-title">💬 トーク履歴</span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="icon-btn" id="btn-reload-app" title="画面を再読み込み" style="width:auto;height:32px;padding:0 12px;font-size:13px;">🔄 更新</button>
+        <button class="icon-btn" id="btn-close-drawer" style="width:32px;height:32px;font-size:14px;">✕</button>
+      </div>
+    </div>
+    <div class="drawer-list" id="drawer-list"></div>
+  </div>
+
+  <!-- Live2D Cubism 4 Core (local) + PIXI & pixi-live2d-display -->
+  <script src="./libs/live2dcubismcore.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
+
+  <script>
+    (() => {
+      const BACKEND_ORIGIN = "https://desktop-cadv8aj.taildcf01b.ts.net";
+      const WS_URL = "wss://desktop-cadv8aj.taildcf01b.ts.net/client-ws";
+
+      const wsDot = document.getElementById("ws-dot");
+      const statusText = document.getElementById("status-text");
+      const subtitleCard = document.getElementById("subtitle-card");
+      const speakerNameEl = document.getElementById("speaker-name");
+      const subtitleTextEl = document.getElementById("subtitle-text");
+      const textBar = document.getElementById("text-bar");
+      const textInput = document.getElementById("text-input");
+      const btnMic = document.getElementById("btn-mic");
+      const micLabel = document.getElementById("mic-label");
+      const micIcon = document.getElementById("mic-icon");
+      const drawer = document.getElementById("drawer");
+      const drawerBackdrop = document.getElementById("drawer-backdrop");
+      const drawerList = document.getElementById("drawer-list");
+      const toastEl = document.getElementById("toast");
+      const btnSendEl = document.getElementById("btn-send");
+      const drawerTitleEl = document.getElementById("drawer-title");
+      const btnReloadEl = document.getElementById("btn-reload-app");
+      const settingsMenu = document.getElementById("settings-menu");
+      const settingsUiTitle = document.getElementById("settings-ui-title");
+      const settingsMaoTitle = document.getElementById("settings-mao-title");
+      const settingsSubTitle = document.getElementById("settings-sub-title");
+
+      // ================= UI i18n (Default: Japanese) =================
+      const I18N = {
+        ja: {
+          htmlLang: "ja",
+          connecting: "接続中…",
+          reconnecting: "再接続中…",
+          idle: "待機中",
+          autoVad: "✨ 自動検出中",
+          autoVadBtn: "自動検出中",
+          listeningBtn: "聴いています…",
+          listeningStatus: "🎙️ 音声検出中…",
+          recordingStatus: "録音中…",
+          recordingBtn: "話し終えたらタップ",
+          tapToTalk: "タップして話す",
+          thinking: "考え中…",
+          thinkingTalk: "思考・発話中",
+          transcribing: "認識・思考中…",
+          interrupted: "中断しました",
+          dizzyStatus: "💫 目が回ってる…",
+          placeholder: "Maoにメッセージを送る…",
+          send: "送信",
+          drawerTitle: "💬 トーク履歴",
+          reloadBtn: "🔄 更新",
+          reloadingToast: "最新バージョンを読み込み中…",
+          settingsLang: "🌐 UI 言語",
+          settingsMao: "🗣️ Mao の言語",
+          settingsSub: "💬 字幕の言語",
+          langSwitched: "🌐 UI言語を変更しました",
+          maoLangSwitched: "🗣️ Maoの言語を変更しました",
+          subLangSwitched: "💬 字幕の言語を変更しました",
+          resetToast: "位置とサイズをリセットしました",
+          loadFail: "Live2Dの読み込みに失敗しました",
+          audioBlocked: "画面をタップして音声を有効にしてください",
+          noServer: "サーバーに未接続です",
+          micErr: "マイクにアクセスできません。権限を確認してください",
+          vadErr: "自動検出を開始できません。マイク権限を確認してください",
+          tooShort: "音声が短すぎます。もう一度お試しください",
+          vadOnToast: "✨ 自動音声検出に切り替えました（タップで終了）",
+          vadOffToast: "🎙️ 手動タップ録音に戻しました",
+          eyeLoadToast: "👁️ 視線モデルを読み込み中…",
+          eyeOnToast: "👁️ 視線トラッキングON",
+          eyeOffToast: "👁️ 視線トラッキングOFF",
+          eyeErrToast: "カメラを起動できません。権限を確認してください",
+          eyeUnsupported: "このブラウザは視線トラッキング非対応です",
+          eyeCpuToast: "👁️ 高互換モードに切り替えました",
+          dizzyToast: "💫 うぅ…目が回って星が見えるよ〜",
+          spring: "🌸 春・京都 哲学の道（桜吹雪）",
+          summer: "🌿 夏・京都 貴船神社（夏夜の蛍）",
+          autumn: "🍁 秋・京都 清水寺（夕暮れの紅葉）",
+          winter: "❄️ 冬・京都 金閣寺（雪化粧）",
+          tSeason: "京都の四季背景を切替",
+          tEye: "視線トラッキング",
+          tChat: "トーク履歴",
+          tReset: "位置をリセット",
+          tSettings: "設定",
+          tFeedback: "フィードバック",
+          fbTitle: "📝 ご意見・フィードバック",
+          fbPlaceholder: "改善アイデアや感想を50文字以内で…",
+          fbCancel: "キャンセル",
+          fbSubmit: "送信",
+          fbSent: "💌 フィードバックを送信しました！ありがとう",
+          fbWait: "⏳ 少し待ってから再度送信してください",
+          fbFail: "送信に失敗しました",
+          tKbd: "テキスト入力",
+          tStop: "会話を中断",
+        },
+        "zh-TW": {
+          htmlLang: "zh-Hant",
+          connecting: "連線中…",
+          reconnecting: "重新連線中…",
+          idle: "待命",
+          autoVad: "✨ 自動偵測中",
+          autoVadBtn: "自動偵測中",
+          listeningBtn: "聽你說中…",
+          listeningStatus: "🎙️ 偵測到語音…",
+          recordingStatus: "錄音中…",
+          recordingBtn: "講完點我送出",
+          tapToTalk: "點擊說話",
+          thinking: "思考中…",
+          thinkingTalk: "思考／說話中",
+          transcribing: "辨識思考中…",
+          interrupted: "已中斷",
+          dizzyStatus: "💫 頭暈轉圈中…",
+          placeholder: "輸入訊息給 Mao…",
+          send: "送出",
+          drawerTitle: "💬 對話紀錄",
+          reloadBtn: "🔄 重整",
+          reloadingToast: "正在重新載入最新版本…",
+          settingsLang: "🌐 UI 語言",
+          settingsMao: "🗣️ Mao 的語言",
+          settingsSub: "💬 對話框語言",
+          langSwitched: "🌐 已切換 UI 語言",
+          maoLangSwitched: "🗣️ 已切換 Mao 的語言",
+          subLangSwitched: "💬 已切換對話框語言",
+          resetToast: "已重置人物位置與大小",
+          loadFail: "載入 Live2D 失敗",
+          audioBlocked: "請點一下畫面啟用聲音",
+          noServer: "尚未連線到伺服器",
+          micErr: "無法存取麥克風，請確認瀏覽器權限",
+          vadErr: "無法啟動自動偵測，請確認麥克風權限",
+          tooShort: "說話時間太短，請再試一次",
+          vadOnToast: "✨ 已切換為自動語音偵測（點擊可關閉）",
+          vadOffToast: "🎙️ 已切回手動點擊說話",
+          eyeLoadToast: "👁️ 正在載入視線偵測模型…",
+          eyeOnToast: "👁️ 視線追蹤已開啟",
+          eyeOffToast: "👁️ 已關閉視線追蹤",
+          eyeErrToast: "無法啟動前鏡頭，請確認相機權限",
+          eyeUnsupported: "此瀏覽器不支援前鏡頭視線追蹤",
+          eyeCpuToast: "👁️ 已切換高相容偵測模式",
+          dizzyToast: "💫 頭好暈…眼睛都在轉圈圈了啦～",
+          spring: "🌸 春・京都哲學之道（櫻吹雪）",
+          summer: "🌿 夏・京都貴船神社（夏夜螢火）",
+          autumn: "🍁 秋・京都清水寺（暮色紅葉）",
+          winter: "❄️ 冬・京都金閣寺（雪化妝）",
+          tSeason: "切換京都四季動態背景",
+          tEye: "視線追蹤",
+          tChat: "對話紀錄",
+          tReset: "重置位置",
+          tSettings: "設定",
+          tFeedback: "意見回饋",
+          fbTitle: "📝 使用者意見回饋",
+          fbPlaceholder: "請輸入建議或想法（上限 50 字）…",
+          fbCancel: "取消",
+          fbSubmit: "送出",
+          fbSent: "💌 感謝你的回饋，已送出給開發者！",
+          fbWait: "⏳ 請稍等幾秒後再送出",
+          fbFail: "送出失敗，請稍後再試",
+          tKbd: "打字輸入",
+          tStop: "打斷說話",
+        },
+        en: {
+          htmlLang: "en",
+          connecting: "Connecting…",
+          reconnecting: "Reconnecting…",
+          idle: "Ready",
+          autoVad: "✨ Auto-Listening",
+          autoVadBtn: "Auto-Listening",
+          listeningBtn: "Listening…",
+          listeningStatus: "🎙️ Voice detected…",
+          recordingStatus: "Recording…",
+          recordingBtn: "Tap to Send",
+          tapToTalk: "Tap to Talk",
+          thinking: "Thinking…",
+          thinkingTalk: "Thinking / Speaking",
+          transcribing: "Transcribing…",
+          interrupted: "Interrupted",
+          dizzyStatus: "💫 Feeling dizzy…",
+          placeholder: "Message Mao…",
+          send: "Send",
+          drawerTitle: "💬 Chat History",
+          reloadBtn: "🔄 Reload",
+          reloadingToast: "Reloading latest version…",
+          settingsLang: "🌐 UI Language",
+          settingsMao: "🗣️ Mao's Voice",
+          settingsSub: "💬 Subtitle Language",
+          langSwitched: "🌐 UI language updated",
+          maoLangSwitched: "🗣️ Mao's voice language updated",
+          subLangSwitched: "💬 Subtitle language updated",
+          resetToast: "Position & scale reset",
+          loadFail: "Failed to load Live2D",
+          audioBlocked: "Tap screen to enable audio",
+          noServer: "Not connected to server",
+          micErr: "Cannot access microphone",
+          vadErr: "Cannot start auto-listening",
+          tooShort: "Too short, please try again",
+          vadOnToast: "✨ Auto voice detection ON (tap to stop)",
+          vadOffToast: "🎙️ Switched to tap-to-talk",
+          eyeLoadToast: "👁️ Loading gaze model…",
+          eyeOnToast: "👁️ Gaze tracking ON",
+          eyeOffToast: "👁️ Gaze tracking OFF",
+          eyeErrToast: "Cannot access front camera",
+          eyeUnsupported: "Camera not supported in this browser",
+          eyeCpuToast: "👁️ Switched to compatibility mode",
+          dizzyToast: "💫 So dizzy… seeing stars!",
+          spring: "🌸 Spring · Philosopher's Path",
+          summer: "🌿 Summer · Kifune Shrine",
+          autumn: "🍁 Autumn · Kiyomizu-dera",
+          winter: "❄️ Winter · Kinkaku-ji",
+          tSeason: "Switch Kyoto Season",
+          tEye: "Gaze Tracking",
+          tChat: "Chat History",
+          tReset: "Reset Position",
+          tSettings: "Settings",
+          tFeedback: "Feedback",
+          fbTitle: "📝 User Feedback",
+          fbPlaceholder: "Share a suggestion (max 50 chars)…",
+          fbCancel: "Cancel",
+          fbSubmit: "Send",
+          fbSent: "💌 Feedback sent! Thank you!",
+          fbWait: "⏳ Please wait a few seconds",
+          fbFail: "Failed to send feedback",
+          tKbd: "Text Input",
+          tStop: "Interrupt",
+        },
+      };
+
+      let currentLang = "ja";
+      let maoLang = "ja";
+      let subtitleLang = "ja";
+      try {
+        const savedLang = localStorage.getItem("mao_ui_lang");
+        if (savedLang && I18N[savedLang]) currentLang = savedLang;
+        const savedMao = localStorage.getItem("mao_voice_lang");
+        if (savedMao && I18N[savedMao]) maoLang = savedMao;
+        const savedSub = localStorage.getItem("mao_subtitle_lang");
+        if (savedSub && I18N[savedSub]) subtitleLang = savedSub;
+      } catch (_) {}
+
+      function t(key) {
+        return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ja[key] || key;
+      }
+
+      function syncBackendLangPrefs() {
+        fetch(`${BACKEND_ORIGIN}/api/lang-prefs`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ mao_lang: maoLang, subtitle_lang: subtitleLang }),
+        }).catch(() => {});
+      }
+
+      function refreshSettingsButtons() {
+        settingsMenu.querySelectorAll(".lang-opt").forEach((btn) => {
+          const grp = btn.dataset.group;
+          const val = btn.dataset.lang;
+          const active =
+            (grp === "ui" && val === currentLang) ||
+            (grp === "mao" && val === maoLang) ||
+            (grp === "sub" && val === subtitleLang);
+          btn.classList.toggle("active", active);
+        });
+      }
+
+      function applyLanguage(lang, notify = false) {
+        if (!I18N[lang]) return;
+        currentLang = lang;
+        try { localStorage.setItem("mao_ui_lang", lang); } catch (_) {}
+        document.documentElement.lang = t("htmlLang");
+
+        // Update static UI labels
+        textInput.placeholder = t("placeholder");
+        btnSendEl.textContent = t("send");
+        drawerTitleEl.textContent = t("drawerTitle");
+        btnReloadEl.textContent = t("reloadBtn");
+        settingsUiTitle.textContent = t("settingsLang");
+        settingsMaoTitle.textContent = t("settingsMao");
+        settingsSubTitle.textContent = t("settingsSub");
+
+        // Tooltips
+        document.getElementById("btn-season").title = t("tSeason");
+        document.getElementById("btn-eye").title = t("tEye");
+        document.getElementById("btn-chat").title = t("tChat");
+        document.getElementById("btn-reset").title = t("tReset");
+        document.getElementById("btn-settings").title = t("tSettings");
+        document.getElementById("btn-feedback").title = t("tFeedback");
+        document.getElementById("fb-title").textContent = t("fbTitle");
+        document.getElementById("fb-input").placeholder = t("fbPlaceholder");
+        document.getElementById("fb-cancel").textContent = t("fbCancel");
+        document.getElementById("fb-submit").textContent = t("fbSubmit");
+        document.getElementById("btn-kbd").title = t("tKbd");
+        document.getElementById("btn-stop").title = t("tStop");
+
+        // Update dynamic button & status pill text
+        if (typeof isAutoVadMode !== "undefined" && isAutoVadMode) {
+          micLabel.textContent = (typeof vadIsSpeaking !== "undefined" && vadIsSpeaking) ? t("listeningBtn") : t("autoVadBtn");
+        } else if (typeof isRecording !== "undefined" && isRecording) {
+          micLabel.textContent = t("recordingBtn");
+        } else {
+          micLabel.textContent = t("tapToTalk");
+        }
+        if (typeof ws !== "undefined" && ws && ws.readyState === WebSocket.OPEN) {
+          if (typeof isPlayingAudio !== "undefined" && !isPlayingAudio && typeof isRecording !== "undefined" && !isRecording) {
+            statusText.textContent = (typeof isAutoVadMode !== "undefined" && isAutoVadMode) ? t("autoVad") : t("idle");
+          }
+        } else {
+          statusText.textContent = t("connecting");
+        }
+
+        refreshSettingsButtons();
+        if (notify) showToast(t("langSwitched"));
+      }
+
+      // Settings popover toggle (3 independent language groups: ui, mao, sub)
+      const btnSettings = document.getElementById("btn-settings");
+      btnSettings.addEventListener("click", (e) => {
+        e.stopPropagation();
+        settingsMenu.classList.toggle("open");
+      });
+      settingsMenu.querySelectorAll(".lang-opt").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const grp = btn.dataset.group;
+          const lang = btn.dataset.lang;
+          if (grp === "ui") {
+            applyLanguage(lang, true);
+          } else if (grp === "mao") {
+            maoLang = lang;
+            try { localStorage.setItem("mao_voice_lang", lang); } catch (_) {}
+            refreshSettingsButtons();
+            syncBackendLangPrefs();
+            showToast(t("maoLangSwitched"));
+          } else if (grp === "sub") {
+            subtitleLang = lang;
+            try { localStorage.setItem("mao_subtitle_lang", lang); } catch (_) {}
+            refreshSettingsButtons();
+            syncBackendLangPrefs();
+            showToast(t("subLangSwitched"));
+          }
+        });
+      });
+      document.addEventListener("pointerdown", (e) => {
+        if (settingsMenu.classList.contains("open") && !settingsMenu.contains(e.target) && e.target !== btnSettings) {
+          settingsMenu.classList.remove("open");
+        }
+      });
+
+      // ================= User Feedback Modal (max 50 chars -> POST /api/feedback) =================
+      const fbBackdrop = document.getElementById("feedback-backdrop");
+      const fbInput = document.getElementById("fb-input");
+      const fbCount = document.getElementById("fb-count");
+      const fbSubmit = document.getElementById("fb-submit");
+
+      function updateFbCount() {
+        const len = fbInput.value.length;
+        fbCount.textContent = `${len} / 50`;
+        fbSubmit.disabled = fbInput.value.trim().length === 0;
+      }
+      function openFeedbackModal() {
+        settingsMenu.classList.remove("open");
+        fbInput.value = "";
+        updateFbCount();
+        fbBackdrop.classList.add("open");
+        setTimeout(() => fbInput.focus(), 80);
+      }
+      function closeFeedbackModal() {
+        fbBackdrop.classList.remove("open");
+      }
+
+      document.getElementById("btn-feedback").addEventListener("click", openFeedbackModal);
+      document.getElementById("fb-cancel").addEventListener("click", closeFeedbackModal);
+      fbBackdrop.addEventListener("click", (e) => {
+        if (e.target === fbBackdrop) closeFeedbackModal();
+      });
+      fbInput.addEventListener("input", updateFbCount);
+
+      fbSubmit.addEventListener("click", async () => {
+        const text = fbInput.value.trim().slice(0, 50);
+        if (!text) return;
+        fbSubmit.disabled = true;
+        try {
+          const resp = await fetch(`${BACKEND_ORIGIN}/api/feedback`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text }),
+          });
+          if (resp.status === 429) {
+            showToast(t("fbWait"));
+            fbSubmit.disabled = false;
+            return;
+          }
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          closeFeedbackModal();
+          showToast(t("fbSent"));
+          try { navigator.vibrate && navigator.vibrate([12, 30, 15]); } catch (_) {}
+        } catch (err) {
+          console.error("Feedback submit error:", err);
+          showToast(t("fbFail"));
+          fbSubmit.disabled = false;
+        }
+      });
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      function addChatMessage(role, text) {
+        if (!text || !text.trim()) return;
+        const div = document.createElement("div");
+        div.className = `msg ${role}`;
+        div.textContent = text;
+        drawerList.appendChild(div);
+        drawerList.scrollTop = drawerList.scrollHeight;
+      }
+
+      // ================= PIXI + Live2D Setup =================
+      const stageCanvas = document.getElementById("stage");
+      const app = new PIXI.Application({
+        view: stageCanvas,
+        autoStart: true,
+        resizeTo: window,
+        transparent: true,
+        backgroundAlpha: 0,
+        antialias: false,
+        powerPreference: "low-power",
+        resolution: Math.min(window.devicePixelRatio || 1, 1.5),
+        autoDensity: true,
+      });
+      // Cap at 60 FPS for smooth rendering without unnecessary 120Hz drain
+      app.ticker.maxFPS = 60;
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) app.stop();
+        else app.start();
+      });
+
+      let model = null;
+      let loadedModelUrl = "";
+      let loadSeq = 0;
+      let emotionMap = {};
+      let baseScale = 0.35;
+      let currentScale = 0.35;
+      let lastExpVariant = -1;
+      let bodyTapCount = 0;
+      let tapExpTimer = null;
+      let mouthValue = 0;
+
+      // Single persistent lip-sync + smooth eye-gaze + 60 FPS emotion-driven sway ticker
+      // Normalized gaze coordinates in [-1, 1] (x: +right, y: +up)
+      let eyeTrackEnabled = false;
+      let gazeTargetX = 0;
+      let gazeTargetY = 0;
+      let gazeCurrX = 0;
+      let gazeCurrY = 0;
+      let gazeActiveSmooth = false;
+      let shockMotionUntil = 0;
+      let currentEmotionKey = "neutral";
+      let lastEmotionMotionTs = 0;
+
+      // 60 FPS continuous emotion-driven sway profiles (bodyZ, bodyY, headZ, breathFreq, swayFreq, bounceAmp)
+      const EMOTION_SWAY_PROFILES = {
+        joy:          { bz: 3.6, by: 2.2, hz: 4.5, sf: 2.3, bf: 2.1, bounce: 1.8 },
+        excited:      { bz: 5.0, by: 3.6, hz: 6.0, sf: 3.1, bf: 2.8, bounce: 3.2 },
+        tears_of_joy: { bz: 4.5, by: 3.0, hz: 5.2, sf: 2.8, bf: 2.6, bounce: 2.6 },
+        love:         { bz: 4.8, by: 1.2, hz: 6.5, sf: 1.2, bf: 1.3, bounce: 0.6 },
+        flirty:       { bz: 4.2, by: 1.0, hz: 5.5, sf: 1.3, bf: 1.4, bounce: 0.5 },
+        shy:          { bz: 2.4, by: -1.4, hz: 4.2, sf: 1.6, bf: 2.0, bounce: 0.3 },
+        embarrassed:  { bz: 2.8, by: -1.6, hz: 4.6, sf: 1.9, bf: 2.2, bounce: 0.4 },
+        smirk:        { bz: 3.0, by: 1.4, hz: 4.0, sf: 1.5, bf: 1.4, bounce: 0.8 },
+        proud:        { bz: 2.6, by: 2.2, hz: 3.2, sf: 1.4, bf: 1.5, bounce: 0.7 },
+        teasing:      { bz: 4.0, by: 1.6, hz: 5.4, sf: 2.0, bf: 1.7, bounce: 1.1 },
+        anger:        { bz: 1.8, by: -0.8, hz: 2.2, sf: 3.6, bf: 3.0, bounce: 1.2 },
+        furious:      { bz: 2.4, by: -1.2, hz: 2.8, sf: 4.5, bf: 3.6, bounce: 1.6 },
+        pout:         { bz: 2.2, by: -0.8, hz: 3.5, sf: 1.4, bf: 1.9, bounce: 0.4 },
+        sadness:      { bz: 1.4, by: -3.2, hz: 2.6, sf: 0.7, bf: 0.8, bounce: 0.0 },
+        crying:       { bz: 1.8, by: -3.6, hz: 2.8, sf: 1.2, bf: 1.8, bounce: 0.5 },
+        disappointed: { bz: 1.2, by: -2.6, hz: 2.0, sf: 0.75, bf: 0.85, bounce: 0.0 },
+        scared:       { bz: 2.2, by: -2.2, hz: 2.6, sf: 7.5, bf: 3.2, bounce: 0.7 },
+        shocked:      { bz: 2.6, by: 1.8, hz: 3.2, sf: 5.5, bf: 2.8, bounce: 1.0 },
+        surprise:     { bz: 2.6, by: 2.0, hz: 3.6, sf: 2.4, bf: 2.2, bounce: 1.2 },
+        curious:      { bz: 3.0, by: 0.8, hz: 5.0, sf: 1.4, bf: 1.3, bounce: 0.4 },
+        thinking:     { bz: 2.0, by: 0.4, hz: 4.2, sf: 0.9, bf: 1.1, bounce: 0.2 },
+        sleepy:       { bz: 2.8, by: -2.4, hz: 4.8, sf: 0.55, bf: 0.65, bounce: 0.0 },
+        bored:        { bz: 2.2, by: -1.2, hz: 3.4, sf: 0.7, bf: 0.85, bounce: 0.0 },
+        relieved:     { bz: 2.4, by: 0.6, hz: 3.2, sf: 1.0, bf: 1.0, bounce: 0.3 },
+        neutral:      { bz: 1.6, by: 0.3, hz: 2.0, sf: 0.95, bf: 1.1, bounce: 0.2 },
+      };
+
+      app.ticker.add(() => {
+        if (!model || !model.internalModel || !model.internalModel.coreModel) return;
+        const core = model.internalModel.coreModel;
+        const now = performance.now();
+        try {
+          core.setParameterValueById("ParamMouthOpenY", mouthValue);
+        } catch (_) {}
+
+        // 60 FPS continuous emotion-driven body sway (yields during shock/doze/voice-command lock)
+        if (now > shockMotionUntil && now > voiceCommandLockUntil) {
+          const t = now * 0.001;
+          const prof = EMOTION_SWAY_PROFILES[currentEmotionKey] || EMOTION_SWAY_PROFILES.neutral;
+          const speakBoost = isPlayingAudio ? 1.35 : 1.0;
+          const sway = Math.sin(t * prof.sf);
+          const bounce = Math.abs(Math.sin(t * prof.sf * 1.3)) * prof.bounce;
+          const breath = 0.5 + 0.5 * Math.sin(t * prof.bf);
+          try {
+            core.addParameterValueById("ParamBodyAngleZ", sway * prof.bz * speakBoost, 0.55);
+            core.addParameterValueById("ParamBodyAngleY", (prof.by + bounce) * speakBoost, 0.45);
+            core.addParameterValueById("ParamAngleZ", Math.sin(t * prof.sf - 0.35) * prof.hz * speakBoost, 0.45);
+            core.setParameterValueById("ParamBreath", breath);
+            core.addParameterValueById("ParamHairSide", sway * 0.28 * speakBoost, 0.5);
+            core.addParameterValueById("ParamScarf", Math.sin(t * prof.sf - 0.5) * 0.25 * speakBoost, 0.5);
+          } catch (_) {}
+
+          // While speaking or holding a strong emotion, chain fresh skeletal motions every ~3.2s
+          const chainInterval = isPlayingAudio ? 2800 : 4800;
+          if ((isPlayingAudio || currentEmotionKey !== "neutral") && now - lastEmotionMotionTs > chainInterval) {
+            lastEmotionMotionTs = now;
+            const emoIdx = emotionMap[currentEmotionKey];
+            if (emoIdx !== undefined) playEmotionMotionByIndex(emoIdx);
+          }
+        }
+
+        if (eyeTrackEnabled && gazeActiveSmooth && activePointers.size === 0 && now > shockMotionUntil) {
+          gazeCurrX += (gazeTargetX - gazeCurrX) * 0.28;
+          gazeCurrY += (gazeTargetY - gazeCurrY) * 0.28;
+          try {
+            const fc = model.internalModel.focusController;
+            if (fc && typeof fc.focus === "function") {
+              fc.focus(gazeCurrX, gazeCurrY);
+            } else {
+              const w = window.innerWidth;
+              const h = window.innerHeight;
+              model.focus(w * (0.5 + gazeCurrX * 0.5), h * (0.45 - gazeCurrY * 0.45));
+            }
+          } catch (_) {}
+        }
+      });
+
+      function fitModel() {
+        if (!model) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const naturalW = model.internalModel.originalWidth || 1000;
+        const naturalH = model.internalModel.originalHeight || 1800;
+        baseScale = Math.min((w * 1.15) / naturalW, (h * 0.96) / naturalH);
+        currentScale = baseScale;
+        model.scale.set(currentScale);
+        model.anchor.set(0.5, 0.5);
+        model.x = w * 0.5;
+        model.y = h * 0.56;
+      }
+
+      async function loadLive2DModel(modelInfo) {
+        if (!modelInfo || !modelInfo.url) return;
+        emotionMap = modelInfo.emotionMap || {};
+        const url = modelInfo.url.startsWith("http") ? modelInfo.url : (modelInfo.url.startsWith("/") ? `.${modelInfo.url}` : modelInfo.url);
+        if (url === loadedModelUrl && model) return;
+
+        const mySeq = ++loadSeq;
+        loadedModelUrl = url;
+        try {
+          const newModel = await PIXI.live2d.Live2DModel.from(url, {
+            autoInteract: false,
+            autoUpdate: true,
+          });
+          // Discard if a newer load started while awaiting
+          if (mySeq !== loadSeq) {
+            newModel.destroy();
+            return;
+          }
+          app.stage.removeChildren().forEach((c) => { try { c.destroy(); } catch (_) {} });
+          model = newModel;
+          app.stage.addChild(model);
+          fitModel();
+        } catch (err) {
+          loadedModelUrl = "";
+          console.error("Live2D load error:", err);
+          showToast(t("loadFail"));
+        }
+      }
+
+      // Emotion -> 20 themed Live2D motion groups (25 variants each = 500 procedural motions)
+      const EMOTION_MOTION_GROUPS = {
+        neutral: ["CalmIdle", "NodAgree"],
+        smirk: ["SmugPose"],
+        anger: ["AngryStomp", "ShakeNo"],
+        disgust: ["ShakeNo", "PoutTurnAway"],
+        sadness: ["SadSlump"],
+        joy: ["HappyBounce", "WaveGreet", "NodAgree"],
+        surprise: ["SurprisedJump"],
+        fear: ["ScaredTremble"],
+        shy: ["ShyFidget"],
+        pout: ["PoutTurnAway", "AngryStomp"],
+        excited: ["ExcitedCheer", "HappyBounce"],
+        love: ["LoveSway", "ShyFidget"],
+        crying: ["SadSlump", "ScaredTremble"],
+        tears_of_joy: ["LaughShake", "HappyBounce"],
+        wink_left: ["SmugPose", "WaveGreet"],
+        wink_right: ["SmugPose", "WaveGreet"],
+        curious: ["CuriousLean", "ThinkTilt"],
+        thinking: ["ThinkTilt"],
+        shocked: ["SurprisedJump"],
+        scared: ["ScaredTremble"],
+        embarrassed: ["ShyFidget"],
+        flirty: ["LoveSway", "SmugPose"],
+        proud: ["ProudChest", "SmugPose"],
+        teasing: ["SmugPose", "LaughShake"],
+        sleepy: ["SleepyNod"],
+        bored: ["StretchRelax", "SleepyNod"],
+        confused: ["CuriousLean", "ThinkTilt"],
+        disappointed: ["SadSlump"],
+        furious: ["AngryStomp"],
+        relieved: ["StretchRelax", "CalmIdle"],
+        determined: ["ProudChest", "NodAgree"],
+        speechless: ["ShakeNo", "CalmIdle"],
+      };
+      const lastMotionIdxByGroup = {};
+      let voiceCommandLockUntil = 0;
+
+      const VOICE_ACTION_RULES = [
+        { re: /被電到|觸電|電擊|感電|ビリビリ/i, group: "ElectricShock", emo: "shocked", label: "⚡ 觸電反應", forceGaze: true },
+        { re: /頭暈|暈頭轉向|轉圈圈|めまい|ぐるぐる/i, group: "DizzySpin", emo: "confused", label: "💫 暈頭轉向", forceGaze: true },
+        { re: /打盹|打瞌睡|睡覺|裝睡|想睡|居眠り|眠い/i, group: "DozeOff", emo: "sleepy", label: "💤 打盹動作", forceGaze: true },
+        { re: /揮手|招手|打招呼|掰掰|拜拜|哈囉|バイバイ|手を振/i, group: "WaveGreet", emo: "joy", label: "👋 揮手打招呼" },
+        { re: /點頭|点头|うなず/i, group: "NodAgree", emo: "joy", label: "🙂 點頭" },
+        { re: /搖頭|摇头|首を振/i, group: "ShakeNo", emo: "confused", label: "🙅 搖頭" },
+        { re: /伸懶腰|伸展|放鬆|深呼吸|伸び/i, group: "StretchRelax", emo: "relieved", label: "🙆 伸懶腰放鬆" },
+        { re: /歡呼|舉手|加油|萬歲|バンザイ|ばんざい/i, group: "ExcitedCheer", emo: "excited", label: "🙌 歡呼加油" },
+        { re: /跳一下|跳起來|雀躍|蹦蹦跳|ジャンプ/i, group: "HappyBounce", emo: "joy", label: "✨ 開心雀躍" },
+        { re: /大笑|笑一下|笑死|笑って/i, group: "LaughShake", emo: "tears_of_joy", label: "😆 笑到發抖" },
+        { re: /得意|擺拍|擺個姿勢|姿勢|ドヤ|ポーズ/i, group: "SmugPose", emo: "smirk", label: "😏 得意擺拍" },
+        { re: /挺胸|驕傲|自信|胸を張/i, group: "ProudChest", emo: "proud", label: "😤 挺胸驕傲" },
+        { re: /害羞|扭捏|不好意思|照れ/i, group: "ShyFidget", emo: "shy", label: "😳 害羞扭捏" },
+        { re: /撒嬌|搖擺|甘え/i, group: "LoveSway", emo: "love", label: "💕 撒嬌搖擺" },
+        { re: /生氣|跺腳|氣噗噗|兇一下|怒って/i, group: "AngryStomp", emo: "anger", label: "💢 生氣跺腳" },
+        { re: /嘟嘴|撇頭|生悶氣|ふくれ/i, group: "PoutTurnAway", emo: "pout", label: "😤 嘟嘴撇頭" },
+        { re: /難過|悲傷|垂頭|哭一下|悲し/i, group: "SadSlump", emo: "sadness", label: "😢 垂頭失落" },
+        { re: /害怕|發抖|抖一下|震え/i, group: "ScaredTremble", emo: "scared", label: "😰 害怕發抖" },
+        { re: /驚訝|嚇一跳|吃驚|びっくり/i, group: "SurprisedJump", emo: "surprise", label: "😮 驚訝嚇跳" },
+        { re: /歪頭|思考|想一下|托腮|考え|首を傾/i, group: "ThinkTilt", emo: "thinking", label: "🤔 歪頭思考" },
+        { re: /好奇|靠近看|湊過來|仔細看/i, group: "CuriousLean", emo: "curious", label: "👀 好奇前傾" },
+      ];
+
+      function triggerVoiceActionCommand(text) {
+        if (!text || !model) return false;
+        for (const rule of VOICE_ACTION_RULES) {
+          if (rule.re.test(text)) {
+            const defs = model.internalModel?.motionManager?.definitions?.[rule.group];
+            if (!defs || defs.length === 0) continue;
+            let mIdx = Math.floor(Math.random() * defs.length);
+            if (defs.length > 1 && mIdx === lastMotionIdxByGroup[rule.group]) {
+              mIdx = (mIdx + 1) % defs.length;
+            }
+            lastMotionIdxByGroup[rule.group] = mIdx;
+            if (rule.forceGaze) shockMotionUntil = performance.now() + 3200;
+            if (rule.group === "DizzySpin") {
+              shockMotionUntil = performance.now() + 4600;
+              startAnimeDizzyFx(4600);
+            }
+            voiceCommandLockUntil = performance.now() + 3400;
+            try { model.motion(rule.group, mIdx, 3); } catch (_) {}
+            if (rule.emo && emotionMap[rule.emo] !== undefined) {
+              applyExpressionByIndex(emotionMap[rule.emo], false);
+            }
+            showToast(`🎬 聲控動作：${rule.label}`);
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function playEmotionMotionByIndex(idx) {
+        if (!model || idx === undefined || idx === null) return;
+        if (performance.now() < shockMotionUntil || performance.now() < voiceCommandLockUntil) return;
+        try {
+          let matchedKey = null;
+          for (const [k, v] of Object.entries(emotionMap)) {
+            if (v === idx) { matchedKey = k; break; }
+          }
+          const groups = (matchedKey && EMOTION_MOTION_GROUPS[matchedKey]) || ["CalmIdle"];
+          const group = groups[Math.floor(Math.random() * groups.length)];
+          const defs = model.internalModel?.motionManager?.definitions?.[group];
+          if (!defs || defs.length === 0) return;
+          let mIdx = Math.floor(Math.random() * defs.length);
+          if (defs.length > 1 && mIdx === lastMotionIdxByGroup[group]) {
+            mIdx = (mIdx + 1) % defs.length;
+          }
+          lastMotionIdxByGroup[group] = mIdx;
+          lastEmotionMotionTs = performance.now();
+          model.motion(group, mIdx, 2);
+        } catch (_) {}
+      }
+
+      function applyExpressionByIndex(idx, triggerBodyMotion = false) {
+        if (!model || idx === undefined || idx === null) return;
+        try {
+          for (const [k, v] of Object.entries(emotionMap)) {
+            if (v === idx) { currentEmotionKey = k; break; }
+          }
+          const mgr = model.internalModel?.motionManager?.expressionManager;
+          const total = mgr?.definitions?.length || 0;
+          let targetIdx = idx;
+          if (idx >= 0 && idx < 30 && total >= 120) {
+            const pool = [idx, idx + 30, idx + 60, idx + 90].filter((v) => v !== lastExpVariant);
+            targetIdx = pool[Math.floor(Math.random() * pool.length)];
+            lastExpVariant = targetIdx;
+          }
+          model.expression(targetIdx);
+          if (triggerBodyMotion) playEmotionMotionByIndex(idx);
+        } catch (e) {
+          console.warn("Expression error:", e);
+        }
+      }
+
+      window.addEventListener("resize", () => {
+        if (model) fitModel();
+      });
+
+      // ================= Touch Gestures (Head-Rub, Drag, Pinch, Tap Head/Body) =================
+      let activePointers = new Map();
+      let dragStart = null;
+      let modelStart = null;
+      let pinchStartDist = null;
+      let pinchStartScale = null;
+      let pointerDownTime = 0;
+      let movedDist = 0;
+      let startedOnHead = false;
+      let isRubbingHead = false;
+      let rubAccum = 0;
+      let lastRubX = 0;
+      let lastRubFxTs = 0;
+
+      function isPointOnHead(clientX, clientY) {
+        if (!model) return false;
+        const b = model.getBounds();
+        const inX = clientX >= b.x && clientX <= b.x + b.width;
+        const relY = (clientY - b.y) / Math.max(1, b.height);
+        return inX && relY >= 0 && relY < 0.34;
+      }
+
+      stageCanvas.addEventListener("pointerdown", (e) => {
+        stageCanvas.setPointerCapture(e.pointerId);
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        spawnSakura(e.clientX, e.clientY);
+        requestMotionPermissionOnce();
+
+        if (activePointers.size === 1) {
+          pointerDownTime = Date.now();
+          movedDist = 0;
+          dragStart = { x: e.clientX, y: e.clientY };
+          modelStart = model ? { x: model.x, y: model.y } : null;
+          startedOnHead = isPointOnHead(e.clientX, e.clientY);
+          isRubbingHead = false;
+          rubAccum = 0;
+          lastRubX = e.clientX;
+        } else if (activePointers.size === 2 && model) {
+          startedOnHead = false;
+          isRubbingHead = false;
+          const pts = Array.from(activePointers.values());
+          pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          pinchStartScale = currentScale;
+        }
+      });
+
+      stageCanvas.addEventListener("pointermove", (e) => {
+        if (model && activePointers.size <= 1) {
+          model.focus(e.clientX, e.clientY);
+        }
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 1 && dragStart && modelStart && model) {
+          const dx = e.clientX - dragStart.x;
+          const dy = e.clientY - dragStart.y;
+          movedDist = Math.hypot(dx, dy);
+
+          // Head-rubbing gesture: horizontal rub on head triggers bliss + sakura + gentle haptics
+          if (startedOnHead && Math.abs(dx) > Math.abs(dy) * 0.7 && isPointOnHead(e.clientX, e.clientY)) {
+            rubAccum += Math.abs(e.clientX - lastRubX);
+            lastRubX = e.clientX;
+            if (rubAccum > 35) {
+              isRubbingHead = true;
+              const now = performance.now();
+              if (now - lastRubFxTs > 200) {
+                lastRubFxTs = now;
+                spawnSakura(e.clientX, e.clientY, 5);
+                try { navigator.vibrate && navigator.vibrate(10); } catch (_) {}
+                const rubEmo = emotionMap.relieved !== undefined ? "relieved" : (emotionMap.love !== undefined ? "love" : "joy");
+                if (emotionMap[rubEmo] !== undefined) applyExpressionByIndex(emotionMap[rubEmo]);
+              }
+              return;
+            }
+          }
+
+          if (!isRubbingHead && movedDist > 12) {
+            model.x = modelStart.x + dx;
+            model.y = modelStart.y + dy;
+          }
+        } else if (activePointers.size === 2 && pinchStartDist && model) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          const ratio = dist / pinchStartDist;
+          currentScale = Math.max(baseScale * 0.45, Math.min(baseScale * 2.8, pinchStartScale * ratio));
+          model.scale.set(currentScale);
+          movedDist = 999;
+        }
+      });
+
+      function onPointerEnd(e) {
+        const wasSingleTap = activePointers.size === 1 && !isRubbingHead && movedDist < 12 && Date.now() - pointerDownTime < 350;
+        if (isRubbingHead) {
+          clearTimeout(tapExpTimer);
+          tapExpTimer = setTimeout(() => {
+            if (emotionMap.neutral !== undefined) applyExpressionByIndex(emotionMap.neutral);
+          }, 2500);
+        }
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) pinchStartDist = null;
+        if (activePointers.size === 0) {
+          dragStart = null;
+          startedOnHead = false;
+          isRubbingHead = false;
+        }
+
+        if (wasSingleTap && model) {
+          const bounds = model.getBounds();
+          const relY = (e.clientY - bounds.y) / Math.max(1, bounds.height);
+          const inX = e.clientX >= bounds.x && e.clientX <= bounds.x + bounds.width;
+          const inY = e.clientY >= bounds.y && e.clientY <= bounds.y + bounds.height;
+          if (inX && inY) {
+            let emoKey = null;
+            if (relY < 0.34) {
+              // Head pat
+              bodyTapCount = 0;
+              emoKey = emotionMap.joy !== undefined ? "joy" : null;
+              try { navigator.vibrate && navigator.vibrate(16); } catch (_) {}
+              model.motion("TapBody");
+            } else {
+              // Chest / Body poke
+              bodyTapCount += 1;
+              try { navigator.vibrate && navigator.vibrate([18, 45, 18]); } catch (_) {}
+              if (bodyTapCount >= 3) {
+                emoKey = emotionMap.pout !== undefined ? "pout" : (emotionMap.anger !== undefined ? "anger" : "shy");
+                bodyTapCount = 0;
+              } else {
+                emoKey = emotionMap.shy !== undefined ? "shy" : (emotionMap.surprise !== undefined ? "surprise" : null);
+              }
+              model.motion("TapBody");
+            }
+            if (emoKey && emotionMap[emoKey] !== undefined) {
+              applyExpressionByIndex(emotionMap[emoKey]);
+              clearTimeout(tapExpTimer);
+              tapExpTimer = setTimeout(() => {
+                if (emotionMap.neutral !== undefined) applyExpressionByIndex(emotionMap.neutral);
+              }, 3000);
+            }
+          }
+        }
+      }
+      stageCanvas.addEventListener("pointerup", onPointerEnd);
+      stageCanvas.addEventListener("pointercancel", onPointerEnd);
+
+      // Reset button
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        fitModel();
+        showToast(t("resetToast"));
+      });
+
+      // ================= Kyoto Four-Season 1080p HD + 60 FPS Live FX Background =================
+      const SEASONS = [
+        { key: "spring", icon: "🌸", label: "🌸 春・京都哲學之道（60FPS 櫻吹雪）", src: "./bg/kyoto-spring-mobile-hd.jpg" },
+        { key: "summer", icon: "🌿", label: "🌿 夏・京都貴船神社（60FPS 夏夜螢火）", src: "./bg/kyoto-summer-mobile-hd.jpg" },
+        { key: "autumn", icon: "🍁", label: "🍁 秋・京都清水寺（60FPS 暮色紅葉）", src: "./bg/kyoto-autumn-mobile-hd.jpg" },
+        { key: "winter", icon: "❄️", label: "❄️ 冬・京都金閣寺（60FPS 雪化妝）", src: "./bg/kyoto-winter-mobile-hd.jpg" },
+      ];
+      const bgImg = document.getElementById("bg");
+      const btnSeason = document.getElementById("btn-season");
+      const bgFxCanvas = document.getElementById("bg-fx");
+      const bgFxCtx = bgFxCanvas.getContext("2d");
+      let bgFxW = window.innerWidth;
+      let bgFxH = window.innerHeight;
+      let bgParticles = [];
+      let activeSeasonKey = "spring";
+      let bgFxLastTs = 0;
+
+      function resizeBgFx() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        bgFxW = window.innerWidth;
+        bgFxH = window.innerHeight;
+        bgFxCanvas.width = Math.floor(bgFxW * dpr);
+        bgFxCanvas.height = Math.floor(bgFxH * dpr);
+        bgFxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeBgFx();
+      window.addEventListener("resize", resizeBgFx, { passive: true });
+
+      function initBgParticles(seasonKey) {
+        activeSeasonKey = seasonKey;
+        bgParticles = [];
+        if (seasonKey === "spring") {
+          const cols = ["#ffe2ec", "#ffc6da", "#ffb2cc", "#fff0f6", "#f8a6c4"];
+          for (let i = 0; i < 52; i++) {
+            const layer = i < 20 ? 0 : (i < 42 ? 1 : 2);
+            bgParticles.push({
+              x: Math.random() * bgFxW,
+              y: Math.random() * bgFxH,
+              vx: (layer === 0 ? 18 : layer === 1 ? 34 : 52) + Math.random() * 18,
+              vy: (layer === 0 ? 28 : layer === 1 ? 52 : 76) + Math.random() * 24,
+              r: layer === 0 ? 3.5 + Math.random() * 2 : layer === 1 ? 5.5 + Math.random() * 3 : 8.5 + Math.random() * 4,
+              rot: Math.random() * Math.PI * 2,
+              vRot: (Math.random() - 0.5) * 2.4,
+              swayAmp: 12 + Math.random() * 22,
+              swayFreq: 1.2 + Math.random() * 1.4,
+              phase: Math.random() * Math.PI * 2,
+              color: cols[i % cols.length],
+              alpha: layer === 2 ? 0.55 : 0.85,
+            });
+          }
+        } else if (seasonKey === "summer") {
+          for (let i = 0; i < 42; i++) {
+            bgParticles.push({
+              x0: Math.random() * bgFxW,
+              y0: bgFxH * (0.1 + Math.random() * 0.82),
+              ax: 16 + Math.random() * 34,
+              ay: 14 + Math.random() * 30,
+              fx: 0.4 + Math.random() * 0.6,
+              fy: 0.35 + Math.random() * 0.55,
+              phase: Math.random() * Math.PI * 2,
+              blinkFreq: 1.1 + Math.random() * 1.6,
+              blinkPhase: Math.random() * Math.PI * 2,
+              r: 2.2 + Math.random() * 2.2,
+              warm: Math.random() < 0.45,
+            });
+          }
+        } else if (seasonKey === "autumn") {
+          const cols = ["#dc3024", "#f25822", "#c32022", "#f89426", "#ffba3e"];
+          for (let i = 0; i < 38; i++) {
+            const layer = i < 15 ? 0 : (i < 31 ? 1 : 2);
+            bgParticles.push({
+              x: Math.random() * bgFxW,
+              y: Math.random() * bgFxH,
+              vx: (layer === 0 ? 16 : layer === 1 ? 30 : 46) + Math.random() * 18,
+              vy: (layer === 0 ? 26 : layer === 1 ? 46 : 68) + Math.random() * 22,
+              r: layer === 0 ? 5.5 + Math.random() * 2.5 : layer === 1 ? 8 + Math.random() * 4 : 12 + Math.random() * 5,
+              rot: Math.random() * Math.PI * 2,
+              vRot: (Math.random() - 0.5) * 2.1,
+              swayAmp: 16 + Math.random() * 24,
+              swayFreq: 1.0 + Math.random() * 1.2,
+              phase: Math.random() * Math.PI * 2,
+              color: cols[i % cols.length],
+              alpha: layer === 2 ? 0.62 : 0.88,
+            });
+          }
+        } else {
+          for (let i = 0; i < 90; i++) {
+            const layer = i < 46 ? 0 : (i < 76 ? 1 : 2);
+            bgParticles.push({
+              x: Math.random() * bgFxW,
+              y: Math.random() * bgFxH,
+              vx: (Math.random() - 0.3) * (layer === 0 ? 12 : 22),
+              vy: (layer === 0 ? 24 : layer === 1 ? 46 : 74) + Math.random() * 22,
+              r: layer === 0 ? 1.5 + Math.random() * 1.1 : layer === 1 ? 2.6 + Math.random() * 1.6 : 4.5 + Math.random() * 2.8,
+              swayAmp: 8 + Math.random() * 16,
+              swayFreq: 0.9 + Math.random() * 1.1,
+              phase: Math.random() * Math.PI * 2,
+              alpha: layer === 0 ? 0.68 : layer === 1 ? 0.88 : 0.48,
+            });
+          }
+        }
+      }
+
+      function drawMapleShape(ctx, r) {
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.lineTo(r * 0.2, -r * 0.4);
+        ctx.lineTo(r * 0.72, -r * 0.56);
+        ctx.lineTo(r * 0.38, -r * 0.08);
+        ctx.lineTo(r * 0.92, r * 0.16);
+        ctx.lineTo(r * 0.34, r * 0.28);
+        ctx.lineTo(r * 0.44, r * 0.72);
+        ctx.lineTo(0, r * 0.44);
+        ctx.lineTo(-r * 0.44, r * 0.72);
+        ctx.lineTo(-r * 0.34, r * 0.28);
+        ctx.lineTo(-r * 0.92, r * 0.16);
+        ctx.lineTo(-r * 0.38, -r * 0.08);
+        ctx.lineTo(-r * 0.72, -r * 0.56);
+        ctx.lineTo(-r * 0.2, -r * 0.4);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function tickBgFx(ts) {
+        requestAnimationFrame(tickBgFx);
+        if (document.hidden) { bgFxLastTs = ts; return; }
+        // Throttle cleanly to 60 FPS max (prevents unnecessary 120Hz drain on S25)
+        if (bgFxLastTs && ts - bgFxLastTs < 15.5) return;
+        const dt = bgFxLastTs ? Math.min(0.05, (ts - bgFxLastTs) / 1000) : 0.0167;
+        bgFxLastTs = ts;
+        const t = ts * 0.001;
+
+        bgFxCtx.clearRect(0, 0, bgFxW, bgFxH);
+
+        if (activeSeasonKey === "spring") {
+          for (let i = 0; i < bgParticles.length; i++) {
+            const p = bgParticles[i];
+            p.x += (p.vx + Math.sin(t * p.swayFreq + p.phase) * p.swayAmp) * dt;
+            p.y += p.vy * dt;
+            p.rot += p.vRot * dt;
+            if (p.x > bgFxW + 24) p.x = -24;
+            if (p.y > bgFxH + 24) { p.y = -24; p.x = Math.random() * bgFxW; }
+            const sx = 0.55 + 0.45 * Math.cos(t * 2.4 + p.phase);
+            const sy = 0.75 + 0.25 * Math.sin(t * 1.9 + p.phase);
+            bgFxCtx.save();
+            bgFxCtx.translate(p.x, p.y);
+            bgFxCtx.rotate(p.rot);
+            bgFxCtx.scale(sx, sy);
+            bgFxCtx.globalAlpha = p.alpha;
+            bgFxCtx.fillStyle = p.color;
+            const r = p.r;
+            bgFxCtx.beginPath();
+            bgFxCtx.moveTo(0, r * 0.85);
+            bgFxCtx.bezierCurveTo(-r * 0.95, r * 0.35, -r * 0.85, -r * 0.65, -r * 0.22, -r * 0.9);
+            bgFxCtx.lineTo(0, -r * 0.58);
+            bgFxCtx.lineTo(r * 0.22, -r * 0.9);
+            bgFxCtx.bezierCurveTo(r * 0.85, -r * 0.65, r * 0.95, r * 0.35, 0, r * 0.85);
+            bgFxCtx.closePath();
+            bgFxCtx.fill();
+            bgFxCtx.restore();
+          }
+        } else if (activeSeasonKey === "summer") {
+          for (let i = 0; i < bgParticles.length; i++) {
+            const f = bgParticles[i];
+            const cx = f.x0 + Math.sin(t * f.fx + f.phase) * f.ax;
+            const cy = f.y0 + Math.cos(t * f.fy + f.phase * 1.3) * f.ay;
+            const pulse = 0.22 + 0.78 * Math.pow(0.5 + 0.5 * Math.sin(t * f.blinkFreq + f.blinkPhase), 1.6);
+            const r = f.r * (0.75 + 0.4 * pulse);
+            const gr = r * 5.2;
+            const grad = bgFxCtx.createRadialGradient(cx, cy, 0, cx, cy, gr);
+            if (f.warm) {
+              grad.addColorStop(0, `rgba(255,250,215,${(0.95 * pulse).toFixed(3)})`);
+              grad.addColorStop(0.3, `rgba(255,210,105,${(0.55 * pulse).toFixed(3)})`);
+              grad.addColorStop(1, "rgba(255,190,70,0)");
+            } else {
+              grad.addColorStop(0, `rgba(245,255,215,${(0.95 * pulse).toFixed(3)})`);
+              grad.addColorStop(0.3, `rgba(195,255,115,${(0.58 * pulse).toFixed(3)})`);
+              grad.addColorStop(1, "rgba(170,255,90,0)");
+            }
+            bgFxCtx.fillStyle = grad;
+            bgFxCtx.beginPath();
+            bgFxCtx.arc(cx, cy, gr, 0, Math.PI * 2);
+            bgFxCtx.fill();
+          }
+        } else if (activeSeasonKey === "autumn") {
+          for (let i = 0; i < bgParticles.length; i++) {
+            const lf = bgParticles[i];
+            lf.x += (lf.vx + Math.sin(t * lf.swayFreq + lf.phase) * lf.swayAmp) * dt;
+            lf.y += lf.vy * dt;
+            lf.rot += lf.vRot * dt;
+            if (lf.x > bgFxW + 28) lf.x = -28;
+            if (lf.y > bgFxH + 28) { lf.y = -28; lf.x = Math.random() * bgFxW; }
+            const sx = 0.55 + 0.45 * Math.cos(t * 2.0 + lf.phase);
+            const sy = 0.72 + 0.28 * Math.sin(t * 1.6 + lf.phase);
+            bgFxCtx.save();
+            bgFxCtx.translate(lf.x, lf.y);
+            bgFxCtx.rotate(lf.rot);
+            bgFxCtx.scale(sx, sy);
+            bgFxCtx.globalAlpha = lf.alpha;
+            bgFxCtx.fillStyle = lf.color;
+            drawMapleShape(bgFxCtx, lf.r);
+            bgFxCtx.restore();
+          }
+        } else {
+          bgFxCtx.fillStyle = "#f8fcff";
+          for (let i = 0; i < bgParticles.length; i++) {
+            const fl = bgParticles[i];
+            fl.x += (fl.vx + Math.sin(t * fl.swayFreq + fl.phase) * fl.swayAmp) * dt;
+            fl.y += fl.vy * dt;
+            if (fl.x > bgFxW + 16) fl.x = -16;
+            if (fl.x < -16) fl.x = bgFxW + 16;
+            if (fl.y > bgFxH + 16) { fl.y = -16; fl.x = Math.random() * bgFxW; }
+            bgFxCtx.globalAlpha = fl.alpha;
+            bgFxCtx.beginPath();
+            bgFxCtx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
+            bgFxCtx.fill();
+          }
+          bgFxCtx.globalAlpha = 1;
+        }
+      }
+
+      let seasonIdx = 0;
+      try {
+        const saved = localStorage.getItem("mao_kyoto_season");
+        const found = SEASONS.findIndex((s) => s.key === saved);
+        if (found >= 0) seasonIdx = found;
+      } catch (_) {}
+
+      function applySeason(idx, notify) {
+        seasonIdx = ((idx % SEASONS.length) + SEASONS.length) % SEASONS.length;
+        const s = SEASONS[seasonIdx];
+        btnSeason.textContent = s.icon;
+        initBgParticles(s.key);
+        if (notify) {
+          bgImg.style.opacity = "0.25";
+          setTimeout(() => {
+            bgImg.src = s.src;
+            bgImg.style.opacity = "1";
+          }, 180);
+          showToast(t(s.key));
+          try { navigator.vibrate && navigator.vibrate(14); } catch (_) {}
+        } else {
+          bgImg.src = s.src;
+        }
+        try { localStorage.setItem("mao_kyoto_season", s.key); } catch (_) {}
+      }
+      applySeason(seasonIdx, false);
+      requestAnimationFrame(tickBgFx);
+      btnSeason.addEventListener("click", () => applySeason(seasonIdx + 1, true));
+
+      // ================= Real-Time Time-of-Day Sky Atmosphere =================
+      const timeTintEl = document.getElementById("time-tint");
+      function applyTimeOfDayAtmosphere() {
+        const h = new Date().getHours();
+        if (h >= 5 && h < 8) {
+          // Dawn: soft rose-gold morning light
+          bgImg.style.filter = "brightness(0.95) saturate(1.06)";
+          timeTintEl.style.background =
+            "linear-gradient(180deg, rgba(255, 182, 168, 0.18) 0%, rgba(255, 224, 178, 0.10) 55%, rgba(40, 24, 52, 0.08) 100%)";
+        } else if (h >= 8 && h < 16) {
+          // Daytime: crisp bright daylight
+          bgImg.style.filter = "brightness(1.03) saturate(1.04)";
+          timeTintEl.style.background = "transparent";
+        } else if (h >= 16 && h < 19) {
+          // Sunset / Dusk: warm amber-coral Kyoto evening
+          bgImg.style.filter = "brightness(0.92) saturate(1.16) sepia(0.14)";
+          timeTintEl.style.background =
+            "linear-gradient(180deg, rgba(168, 72, 118, 0.18) 0%, rgba(255, 134, 62, 0.22) 55%, rgba(62, 24, 48, 0.20) 100%)";
+        } else {
+          // Night (19:00 - 04:59): tranquil indigo Kyoto night
+          bgImg.style.filter = "brightness(0.68) contrast(1.08) saturate(0.94)";
+          timeTintEl.style.background =
+            "linear-gradient(180deg, rgba(14, 22, 62, 0.42) 0%, rgba(22, 30, 74, 0.30) 55%, rgba(12, 14, 34, 0.36) 100%)";
+        }
+      }
+      applyTimeOfDayAtmosphere();
+      setInterval(applyTimeOfDayAtmosphere, 120000);
+
+      // ================= Charging Plug-In Live2D Physical Shock Reaction + 0ms Pre-recorded Voice =================
+      const SHOCK_CLIPS = [
+        {
+          src: "./assets/sfx/shock_1.wav",
+          text: "きゃあっ！びりびりしたじゃん、もう！",
+        },
+        {
+          src: "./assets/sfx/shock_2.wav",
+          text: "ひゃあっ！きゅうにじゅうでんしないでよ〜！",
+        },
+        {
+          src: "./assets/sfx/shock_3.wav",
+          text: "きゃ〜っ！びっくりしたぁ……しびれたよ〜！",
+        },
+      ];
+      // Preload all 3 clips so playback is instant (0ms latency)
+      const shockAudioBank = SHOCK_CLIPS.map((c) => {
+        const a = new Audio(c.src);
+        a.preload = "auto";
+        return { audio: a, text: c.text };
+      });
+      let lastShockTs = 0;
+      let lastShockClipIdx = -1;
+      let shockLipTimer = null;
+
+      function playNaturalStartleHop() {
+        if (!model) return;
+        const baseY = model.y;
+        const startTs = performance.now();
+        const dur = 420;
+        function step(now) {
+          if (!model) return;
+          const p = Math.min(1, (now - startTs) / dur);
+          // Quick upward startle hop (-24px) with natural gravity landing
+          const hop = -Math.sin(p * Math.PI) * 24 * (1 - p * 0.35);
+          model.y = baseY + hop;
+          if (p < 1) requestAnimationFrame(step);
+          else model.y = baseY;
+        }
+        requestAnimationFrame(step);
+      }
+
+      function playInstantShockClip() {
+        let pick = Math.floor(Math.random() * shockAudioBank.length);
+        if (shockAudioBank.length > 1 && pick === lastShockClipIdx) {
+          pick = (pick + 1) % shockAudioBank.length;
+        }
+        lastShockClipIdx = pick;
+        const entry = shockAudioBank[pick];
+
+        // Show subtitle with sakura blizzard transition
+        showSubtitleCard(true);
+        subtitleTextEl.textContent = entry.text;
+
+        const a = entry.audio;
+        try { a.pause(); a.currentTime = 0; } catch (_) {}
+        clearInterval(shockLipTimer);
+
+        // Smooth lively lip-sync while pre-recorded clip plays
+        const startLip = () => {
+          const t0 = performance.now();
+          clearInterval(shockLipTimer);
+          shockLipTimer = setInterval(() => {
+            if (a.paused || a.ended) {
+              clearInterval(shockLipTimer);
+              if (!isPlayingAudio) mouthValue = 0;
+              return;
+            }
+            const t = (performance.now() - t0) * 0.018;
+            mouthValue = Math.max(0.15, Math.min(0.95, 0.48 + 0.38 * Math.sin(t * 2.1) * Math.cos(t * 0.9)));
+          }, 25);
+        };
+        const stopLip = () => {
+          clearInterval(shockLipTimer);
+          if (!isPlayingAudio) mouthValue = 0;
+          scheduleSubtitleAutoHide(2600);
+        };
+
+        a.onplay = startLip;
+        a.onended = stopLip;
+        a.onerror = stopLip;
+        a.play().catch((err) => {
+          console.warn("Shock clip autoplay blocked:", err);
+          stopLip();
+        });
+      }
+
+      function onChargerPluggedIn() {
+        const now = Date.now();
+        if (now - lastShockTs < 3500) return;
+        lastShockTs = now;
+
+        // Subtle tactile zap feedback on S25
+        try { navigator.vibrate && navigator.vibrate([22, 30, 38, 25, 45]); } catch (_) {}
+
+        if (model) {
+          // Pause gaze override so the custom 25-curve ElectricShock skeletal motion plays at 100% fidelity
+          shockMotionUntil = performance.now() + 2800;
+          try {
+            model.motion("ElectricShock", 0, 3); // Priority 3 = FORCE immediate playback
+          } catch (_) {
+            model.motion("TapBody");
+          }
+          playNaturalStartleHop();
+
+          const shockEmo =
+            emotionMap.shocked !== undefined ? "shocked" :
+            (emotionMap.scared !== undefined ? "scared" : "surprise");
+          if (emotionMap[shockEmo] !== undefined) applyExpressionByIndex(emotionMap[shockEmo]);
+          clearTimeout(tapExpTimer);
+          tapExpTimer = setTimeout(() => {
+            if (!isPlayingAudio && emotionMap.neutral !== undefined) {
+              applyExpressionByIndex(emotionMap.neutral);
+            }
+          }, 3000);
+        }
+
+        // Instant 0ms pre-recorded startled voice (only when not already playing a full AI response)
+        if (!isPlayingAudio) {
+          playInstantShockClip();
+        }
+      }
+
+      if (typeof navigator.getBattery === "function") {
+        navigator.getBattery().then((battery) => {
+          let wasCharging = battery.charging;
+          battery.addEventListener("chargingchange", () => {
+            if (battery.charging && !wasCharging) {
+              onChargerPluggedIn();
+            }
+            wasCharging = battery.charging;
+          });
+        }).catch(() => {});
+      }
+
+      // ================= Subtitle Auto-Hide + Sakura Blizzard Transition =================
+      let subtitleHideTimer = null;
+
+      function showSubtitleCard(withBlizzard = true) {
+        clearTimeout(subtitleHideTimer);
+        subtitleHideTimer = null;
+        if (subtitleCard.classList.contains("hidden")) {
+          subtitleCard.classList.remove("hidden");
+          if (withBlizzard && typeof triggerSakuraBlizzard === "function") {
+            triggerSakuraBlizzard("in");
+          }
+        }
+      }
+
+      function hideSubtitleCard(withBlizzard = true) {
+        clearTimeout(subtitleHideTimer);
+        subtitleHideTimer = null;
+        if (!subtitleCard.classList.contains("hidden")) {
+          if (withBlizzard && typeof triggerSakuraBlizzard === "function") {
+            triggerSakuraBlizzard("out");
+          }
+          subtitleCard.classList.add("hidden");
+        }
+      }
+
+      function scheduleSubtitleAutoHide(delayMs = 4200) {
+        clearTimeout(subtitleHideTimer);
+        subtitleHideTimer = setTimeout(() => {
+          if (!isPlayingAudio && !isRecording && !vadIsSpeaking && !textBar.classList.contains("open")) {
+            hideSubtitleCard(true);
+          }
+        }, delayMs);
+      }
+
+      // Clean Mao's dialogue: remove emotion tags [joy], Chinese translations (...)/(...),
+      // stage directions/inner OS (*...*, 【...】), leaving only clean Japanese spoken lines.
+      function cleanJapaneseDialogue(raw) {
+        if (!raw) return "";
+        let s = String(raw);
+        if (/error calling|error occurred|see the logs|rate limit exceeded|failed to connect|troubleshooting with documentation|traceback/i.test(s)) {
+          return "";
+        }
+        s = s.replace(/\[[^\]]*\]/g, "");
+        s = s.replace(/【[^】]*】/g, "");
+        s = s.replace(/\*[^*]*\*/g, "");
+        s = s.replace(/＊[^＊]*＊/g, "");
+
+        // If subtitle language differs from Mao's spoken language, extract the parenthesized translation!
+        if (subtitleLang !== maoLang) {
+          const matches = [...s.matchAll(/\(([^)]+)\)|（([^）]+)）/g)]
+            .map((m) => (m[1] || m[2] || "").trim())
+            .filter(Boolean);
+          if (matches.length > 0) {
+            return matches.join(" ").replace(/\s+/g, " ").trim();
+          }
+        }
+
+        s = s.replace(/\([^)]*\)/g, "");
+        s = s.replace(/（[^）]*）/g, "");
+        s = s.replace(/^[(\（].*$/g, "");
+        s = s.replace(/[(\（][^)\）]*$/g, "");
+        s = s.replace(/^[^(\（]*[)\）]/g, "");
+        return s.replace(/\s+/g, " ").trim();
+      }
+
+      // ================= Audio Playback Queue + LipSync =================
+      const audioQueue = [];
+      let isPlayingAudio = false;
+      let currentAudioEl = null;
+      let lipSyncTimer = null;
+
+      function clearAudioQueue() {
+        audioQueue.length = 0;
+        if (currentAudioEl) {
+          currentAudioEl.pause();
+          currentAudioEl.src = "";
+          currentAudioEl = null;
+        }
+        clearInterval(lipSyncTimer);
+        mouthValue = 0;
+        isPlayingAudio = false;
+      }
+
+      async function processAudioQueue() {
+        if (isPlayingAudio || audioQueue.length === 0) return;
+        isPlayingAudio = true;
+        clearTimeout(subtitleHideTimer);
+
+        while (audioQueue.length > 0) {
+          const item = audioQueue.shift();
+          const rawText = item.display_text?.text || "";
+          const text = cleanJapaneseDialogue(rawText);
+          if (item.display_text?.name) speakerNameEl.textContent = item.display_text.name;
+          if (text) {
+            showSubtitleCard(true);
+            subtitleTextEl.textContent = text;
+            addChatMessage("ai", text);
+          }
+
+          // Trigger expression + matching skeletal body motion from the 500-motion library
+          const exps = item.actions?.expressions;
+          if (Array.isArray(exps) && exps.length > 0) {
+            applyExpressionByIndex(exps[0], true);
+          }
+
+          if (item.audio) {
+            await playBase64Wav(item.audio, item.volumes || [], item.slice_length || 20);
+          } else {
+            await new Promise((r) => setTimeout(r, 900));
+          }
+        }
+        mouthValue = 0;
+        isPlayingAudio = false;
+        statusText.textContent = isAutoVadMode ? t("autoVad") : t("idle");
+        scheduleSubtitleAutoHide(4200);
+        if (isAutoVadMode) {
+          setTimeout(() => { vadWaitingReply = false; }, 450);
+        }
+      }
+
+      function playBase64Wav(b64, volumes, sliceMs) {
+        return new Promise((resolve) => {
+          const audio = new Audio(`data:audio/wav;base64,${b64}`);
+          currentAudioEl = audio;
+          let finished = false;
+          const done = () => {
+            if (finished) return;
+            finished = true;
+            clearInterval(lipSyncTimer);
+            mouthValue = 0;
+            currentAudioEl = null;
+            resolve();
+          };
+
+          audio.addEventListener("play", () => {
+            const startTs = performance.now();
+            clearInterval(lipSyncTimer);
+            lipSyncTimer = setInterval(() => {
+              if (!currentAudioEl || currentAudioEl.paused) {
+                mouthValue = 0;
+                return;
+              }
+              const idx = Math.floor((performance.now() - startTs) / sliceMs);
+              const v = volumes[idx] || 0;
+              mouthValue = Math.min(1, v * 1.35);
+            }, Math.max(16, sliceMs));
+          });
+          audio.addEventListener("ended", done);
+          audio.addEventListener("error", done);
+          audio.play().catch((err) => {
+            console.warn("Audio autoplay blocked:", err);
+            showToast(t("audioBlocked"));
+            done();
+          });
+        });
+      }
+
+      // ================= WebSocket Connection =================
+      let ws = null;
+      let pendingPhotoPayload = null;
+      function connectWS() {
+        statusText.textContent = t("connecting");
+        wsDot.classList.remove("ok");
+        ws = new WebSocket(WS_URL);
+
+        ws.onopen = () => {
+          wsDot.classList.add("ok");
+          statusText.textContent = isAutoVadMode ? t("autoVad") : t("idle");
+          if (pendingPhotoPayload) {
+            ws.send(JSON.stringify(pendingPhotoPayload));
+            pendingPhotoPayload = null;
+            statusText.textContent = "看照片思考中…";
+            showToast("📷 照片已傳送給 Mao！");
+          }
+          if (typeof autoEnableDefaults === "function") autoEnableDefaults();
+        };
+
+        ws.onmessage = (evt) => {
+          try {
+            const msg = JSON.parse(evt.data);
+            switch (msg.type) {
+              case "set-model-and-conf":
+                if (msg.conf_name) speakerNameEl.textContent = msg.conf_name === "mao_pro" ? "Mao" : msg.conf_name;
+                if (msg.model_info) loadLive2DModel(msg.model_info);
+                break;
+              case "audio":
+                audioQueue.push(msg);
+                processAudioQueue();
+                break;
+              case "user-input-transcription":
+                if (msg.text) {
+                  addChatMessage("user", msg.text);
+                  triggerVoiceActionCommand(msg.text);
+                }
+                break;
+              case "control":
+                if (msg.text === "conversation-chain-start") {
+                  clearTimeout(subtitleHideTimer);
+                  statusText.textContent = t("thinkingTalk");
+                } else if (msg.text === "conversation-chain-end" && !isPlayingAudio) {
+                  statusText.textContent = isAutoVadMode ? t("autoVad") : t("idle");
+                  scheduleSubtitleAutoHide(4200);
+                  if (isAutoVadMode) {
+                    setTimeout(() => { vadWaitingReply = false; }, 450);
+                  }
+                }
+                break;
+              case "error":
+                if (msg.message) showToast(msg.message);
+                break;
+            }
+          } catch (e) {
+            console.error("WS parse error:", e);
+          }
+        };
+
+        ws.onclose = (ev) => {
+          wsDot.classList.remove("ok");
+          if (ev && (ev.code === 4001 || ev.code === 4003)) {
+            statusText.textContent = ev.code === 4003 ? "⛔ 連線受限" : "⛔ 已斷開連線";
+            return;
+          }
+          statusText.textContent = t("reconnecting");
+          setTimeout(connectWS, 2000);
+        };
+      }
+      connectWS();
+
+      // ================= Reliable Mobile 16kHz Voice Recorder + Long-Press Auto-VAD =================
+      let isRecording = false;
+      let audioCtx = null;
+      let mediaStream = null;
+      let processor = null;
+      let recordedChunks = [];
+
+      // Auto-VAD state (triggered by long-pressing the mic button)
+      let isAutoVadMode = false;
+      let vadIsSpeaking = false;
+      let vadWaitingReply = false;
+      let vadCtx = null;
+      let vadStream = null;
+      let vadProcessor = null;
+      let vadPreRoll = [];
+      let vadChunks = [];
+      let vadSpeechFrames = 0;
+      let vadSilenceMs = 0;
+      let vadSpeechStartTs = 0;
+      let vadNoiseFloor = 0.012;
+      let vadPeakRms = 0;
+      let vadActiveSpeechMs = 0;
+      let hasUserChatted = false;
+      let hasEverSeenFace = false;
+
+      function sendFloat32Pcm(chunks, inRate) {
+        const totalLen = chunks.reduce((acc, c) => acc + c.length, 0);
+        if (totalLen < inRate * 0.25) return false;
+        const merged = new Float32Array(totalLen);
+        let pos = 0;
+        for (const c of chunks) {
+          merged.set(c, pos);
+          pos += c.length;
+        }
+        const pcm16k = downsampleTo16k(merged, inRate);
+        const chunkSize = 4096;
+        for (let i = 0; i < pcm16k.length; i += chunkSize) {
+          const slice = pcm16k.subarray(i, Math.min(i + chunkSize, pcm16k.length));
+          ws.send(JSON.stringify({ type: "mic-audio-data", audio: Array.from(slice) }));
+        }
+        ws.send(JSON.stringify({ type: "mic-audio-end", images: [] }));
+        return true;
+      }
+
+      async function startAutoVad() {
+        if (isAutoVadMode) return;
+        if (!ws || ws.readyState !== WebSocket.OPEN) {
+          showToast(t("noServer"));
+          return;
+        }
+        if (isRecording) stopRecordingAndSend();
+        try {
+          vadStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+          });
+          vadCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const source = vadCtx.createMediaStreamSource(vadStream);
+          vadProcessor = vadCtx.createScriptProcessor(2048, 1, 1);
+          vadPreRoll = [];
+          vadChunks = [];
+          vadIsSpeaking = false;
+          vadWaitingReply = false;
+          vadSpeechFrames = 0;
+          vadSilenceMs = 0;
+
+          const frameMs = (2048 / vadCtx.sampleRate) * 1000;
+          vadProcessor.onaudioprocess = (ev) => {
+            if (!isAutoVadMode) return;
+            const input = new Float32Array(ev.inputBuffer.getChannelData(0));
+
+            // Pause detection while Mao is speaking or thinking so speaker audio won't echo
+            if (isPlayingAudio || vadWaitingReply || !ws || ws.readyState !== WebSocket.OPEN) {
+              vadIsSpeaking = false;
+              vadSpeechFrames = 0;
+              vadSilenceMs = 0;
+              vadChunks = [];
+              btnMic.classList.remove("speaking");
+              return;
+            }
+
+            let sumSq = 0;
+            for (let i = 0; i < input.length; i++) sumSq += input[i] * input[i];
+            const rms = Math.sqrt(sumSq / input.length);
+
+            if (!vadIsSpeaking) {
+              vadPreRoll.push(input);
+              if (vadPreRoll.length > 8) vadPreRoll.shift();
+
+              // Adaptively track room noise floor when quiet so ambient noise doesn't trigger phantom messages
+              const startThresh = Math.max(0.036, vadNoiseFloor * 2.8);
+              if (rms > startThresh) {
+                vadSpeechFrames++;
+                if (vadSpeechFrames >= 5) {
+                  vadIsSpeaking = true;
+                  vadSilenceMs = 0;
+                  vadPeakRms = rms;
+                  vadActiveSpeechMs = vadSpeechFrames * frameMs;
+                  vadSpeechStartTs = performance.now();
+                  vadChunks = vadPreRoll.slice();
+                  vadPreRoll = [];
+                  clearTimeout(subtitleHideTimer);
+                  btnMic.classList.add("speaking");
+                  micIcon.textContent = "🎙️";
+                  micLabel.textContent = t("listeningBtn");
+                  statusText.textContent = t("listeningStatus");
+                }
+              } else {
+                vadSpeechFrames = 0;
+                vadNoiseFloor = vadNoiseFloor * 0.96 + Math.min(rms, 0.04) * 0.04;
+              }
+            } else {
+              vadChunks.push(input);
+              if (rms > vadPeakRms) vadPeakRms = rms;
+              const endThresh = Math.max(0.022, vadNoiseFloor * 1.9);
+              if (rms < endThresh) {
+                vadSilenceMs += frameMs;
+              } else {
+                vadSilenceMs = 0;
+                vadActiveSpeechMs += frameMs;
+              }
+
+              const durMs = performance.now() - vadSpeechStartTs;
+              if (vadSilenceMs >= 1050 || durMs >= 15000) {
+                const toSend = vadChunks;
+                const peak = vadPeakRms;
+                const activeMs = vadActiveSpeechMs;
+                vadChunks = [];
+                vadIsSpeaking = false;
+                vadSpeechFrames = 0;
+                vadSilenceMs = 0;
+                vadPeakRms = 0;
+                vadActiveSpeechMs = 0;
+                btnMic.classList.remove("speaking");
+                micIcon.textContent = "✨";
+                micLabel.textContent = t("autoVadBtn");
+
+                // Only send if there was genuine sustained voice energy (prevents phantom noise transcriptions)
+                if (peak >= 0.052 && activeMs >= 320 && sendFloat32Pcm(toSend, vadCtx.sampleRate)) {
+                  hasUserChatted = true;
+                  vadWaitingReply = true;
+                  statusText.textContent = t("transcribing");
+                  try { navigator.vibrate && navigator.vibrate(14); } catch (_) {}
+                } else {
+                  statusText.textContent = t("autoVad");
+                }
+              }
+            }
+          };
+
+          source.connect(vadProcessor);
+          vadProcessor.connect(vadCtx.destination);
+          if (vadCtx.state === "suspended") {
+            vadCtx.resume().catch(() => {});
+          }
+          isAutoVadMode = true;
+          btnMic.classList.add("auto-vad");
+          micIcon.textContent = "✨";
+          micLabel.textContent = t("autoVadBtn");
+          statusText.textContent = t("autoVad");
+          showToast(t("vadOnToast"));
+          try { navigator.vibrate && navigator.vibrate([20, 45, 25]); } catch (_) {}
+        } catch (err) {
+          console.error("Auto-VAD mic error:", err);
+          stopAutoVad(true);
+          showToast(t("vadErr"));
+        }
+      }
+
+      function stopAutoVad(silent) {
+        if (!isAutoVadMode && !vadStream) return;
+        isAutoVadMode = false;
+        vadIsSpeaking = false;
+        vadWaitingReply = false;
+        if (vadProcessor) { vadProcessor.disconnect(); vadProcessor = null; }
+        if (vadStream) { vadStream.getTracks().forEach((t) => t.stop()); vadStream = null; }
+        if (vadCtx) { vadCtx.close(); vadCtx = null; }
+        vadPreRoll = [];
+        vadChunks = [];
+        btnMic.classList.remove("auto-vad", "speaking");
+        micIcon.textContent = "🎙️";
+        micLabel.textContent = t("tapToTalk");
+        if (!isPlayingAudio) statusText.textContent = t("idle");
+        if (!silent) showToast(t("vadOffToast"));
+      }
+
+      function downsampleTo16k(float32, inRate) {
+        if (inRate === 16000) return float32;
+        const ratio = inRate / 16000;
+        const outLen = Math.round(float32.length / ratio);
+        const out = new Float32Array(outLen);
+        let offsetOut = 0;
+        let offsetIn = 0;
+        while (offsetOut < outLen) {
+          const nextIn = Math.round((offsetOut + 1) * ratio);
+          let sum = 0, cnt = 0;
+          for (let i = offsetIn; i < nextIn && i < float32.length; i++) {
+            sum += float32[i];
+            cnt++;
+          }
+          out[offsetOut] = cnt > 0 ? sum / cnt : 0;
+          offsetOut++;
+          offsetIn = nextIn;
+        }
+        return out;
+      }
+
+      async function startRecording() {
+        if (!ws || ws.readyState !== WebSocket.OPEN) {
+          showToast(t("noServer"));
+          return;
+        }
+        // Interrupt AI if speaking
+        if (isPlayingAudio) {
+          ws.send(JSON.stringify({ type: "interrupt-signal", text: "" }));
+          clearAudioQueue();
+        }
+        try {
+          mediaStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+          });
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const source = audioCtx.createMediaStreamSource(mediaStream);
+          processor = audioCtx.createScriptProcessor(4096, 1, 1);
+          recordedChunks = [];
+          processor.onaudioprocess = (ev) => {
+            if (!isRecording) return;
+            recordedChunks.push(new Float32Array(ev.inputBuffer.getChannelData(0)));
+          };
+          source.connect(processor);
+          processor.connect(audioCtx.destination);
+          isRecording = true;
+          btnMic.classList.add("recording");
+          micIcon.textContent = "⏹️";
+          micLabel.textContent = t("recordingBtn");
+          statusText.textContent = t("recordingStatus");
+          try { navigator.vibrate && navigator.vibrate(20); } catch (_) {}
+        } catch (err) {
+          console.error("Mic error:", err);
+          showToast(t("micErr"));
+        }
+      }
+
+      function stopRecordingAndSend() {
+        if (!isRecording) return;
+        isRecording = false;
+        btnMic.classList.remove("recording");
+        micIcon.textContent = "🎙️";
+        micLabel.textContent = t("tapToTalk");
+
+        const inRate = audioCtx ? audioCtx.sampleRate : 48000;
+        if (processor) { processor.disconnect(); processor = null; }
+        if (mediaStream) { mediaStream.getTracks().forEach((t) => t.stop()); mediaStream = null; }
+        if (audioCtx) { audioCtx.close(); audioCtx = null; }
+
+        const ok = sendFloat32Pcm(recordedChunks, inRate);
+        recordedChunks = [];
+        if (!ok) {
+          showToast(t("tooShort"));
+          statusText.textContent = t("idle");
+          return;
+        }
+        hasUserChatted = true;
+        statusText.textContent = t("transcribing");
+        try { navigator.vibrate && navigator.vibrate(15); } catch (_) {}
+      }
+
+      // Tap = manual record/send (or exit Auto-VAD); Long-press (>=550ms) = toggle Auto-VAD
+      let micLongPressTimer = null;
+      let micLongPressFired = false;
+
+      btnMic.addEventListener("contextmenu", (e) => e.preventDefault());
+      btnMic.addEventListener("pointerdown", () => {
+        micLongPressFired = false;
+        clearTimeout(micLongPressTimer);
+        micLongPressTimer = setTimeout(() => {
+          micLongPressFired = true;
+          if (isAutoVadMode) {
+            userDisabledVad = true;
+            stopAutoVad(false);
+          } else {
+            userDisabledVad = false;
+            startAutoVad();
+          }
+        }, 550);
+      });
+      ["pointerup", "pointercancel", "pointerleave"].forEach((evName) => {
+        btnMic.addEventListener(evName, () => clearTimeout(micLongPressTimer));
+      });
+      btnMic.addEventListener("click", () => {
+        if (micLongPressFired) {
+          micLongPressFired = false;
+          return;
+        }
+        if (isAutoVadMode) {
+          userDisabledVad = true;
+          stopAutoVad(false);
+          return;
+        }
+        if (isRecording) stopRecordingAndSend();
+        else startRecording();
+      });
+
+      // Text input & Interrupt & Drawer controls
+      document.getElementById("btn-kbd").addEventListener("click", () => {
+        textBar.classList.toggle("open");
+        if (textBar.classList.contains("open")) {
+          clearTimeout(subtitleHideTimer);
+          textInput.focus();
+        } else {
+          scheduleSubtitleAutoHide(2500);
+        }
+      });
+
+      function sendText() {
+        const val = textInput.value.trim();
+        if (!val || !ws || ws.readyState !== WebSocket.OPEN) return;
+        hasUserChatted = true;
+        clearTimeout(subtitleHideTimer);
+        addChatMessage("user", val);
+        triggerVoiceActionCommand(val);
+        ws.send(JSON.stringify({ type: "text-input", text: val, images: [] }));
+        textInput.value = "";
+        statusText.textContent = t("thinking");
+      }
+      document.getElementById("btn-send").addEventListener("click", sendText);
+      textInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") { e.preventDefault(); sendText(); }
+      });
+
+      document.getElementById("btn-stop").addEventListener("click", () => {
+        if (ws && ws.readyState === WebSocket.OPEN) {
+          ws.send(JSON.stringify({ type: "interrupt-signal", text: "" }));
+        }
+        clearAudioQueue();
+        vadWaitingReply = false;
+        statusText.textContent = isAutoVadMode ? t("autoVad") : t("interrupted");
+        scheduleSubtitleAutoHide(1800);
+        try { navigator.vibrate && navigator.vibrate(25); } catch (_) {}
+      });
+
+      function toggleDrawer(open) {
+        drawer.classList.toggle("open", open);
+        drawerBackdrop.classList.toggle("open", open);
+      }
+      document.getElementById("btn-chat").addEventListener("click", () => toggleDrawer(true));
+      document.getElementById("btn-close-drawer").addEventListener("click", () => toggleDrawer(false));
+      document.getElementById("btn-reload-app").addEventListener("click", () => {
+        showToast(t("reloadingToast"));
+        setTimeout(() => location.reload(), 200);
+      });
+      drawerBackdrop.addEventListener("click", () => toggleDrawer(false));
+
+      // ================= Gyroscope Tilt + Shake Sensor =================
+      let motionInitDone = false;
+      let lastShakeTs = 0;
+      let shakeHits = 0;
+
+      function attachMotionListeners() {
+        if (motionInitDone) return;
+        motionInitDone = true;
+
+        // Gentle tilt physics (deviceorientation) — yielded when eye-gaze tracking is active
+        window.addEventListener("deviceorientation", (e) => {
+          if (!model || eyeTrackEnabled || activePointers.size > 0 || e.gamma === null) return;
+          const gamma = Math.max(-35, Math.min(35, e.gamma)); // left/right tilt
+          const beta = Math.max(-30, Math.min(30, (e.beta || 45) - 45)); // forward/back relative to holding angle
+          const fx = window.innerWidth * 0.5 + (gamma / 35) * window.innerWidth * 0.35;
+          const fy = window.innerHeight * 0.42 + (beta / 30) * window.innerHeight * 0.25;
+          model.focus(fx, fy);
+        }, { passive: true });
+
+        // Shake detection (devicemotion)
+        window.addEventListener("devicemotion", (e) => {
+          const acc = e.acceleration && e.acceleration.x !== null ? e.acceleration : e.accelerationIncludingGravity;
+          if (!acc) return;
+          const mag = Math.hypot(acc.x || 0, acc.y || 0, acc.z || 0);
+          const threshold = (e.acceleration && e.acceleration.x !== null) ? 24 : 34;
+          if (mag > threshold) {
+            shakeHits++;
+            const now = Date.now();
+            if (shakeHits >= 5 && now - lastShakeTs > 7000 && !isPlayingAudio && isIdleStatus()) {
+              lastShakeTs = now;
+              shakeHits = 0;
+              onPhoneShaken();
+            }
+          } else {
+            shakeHits = Math.max(0, shakeHits - 1);
+          }
+        }, { passive: true });
+      }
+
+      function requestMotionPermissionOnce() {
+        if (motionInitDone) return;
+        if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+          DeviceMotionEvent.requestPermission().then((res) => {
+            if (res === "granted") attachMotionListeners();
+          }).catch(() => {});
+        } else {
+          attachMotionListeners();
+        }
+      }
+      // On Android (Samsung S25), attach immediately without needing a permission prompt
+      if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission !== "function") {
+        attachMotionListeners();
+      }
+
+      // ================= Anime Dizzy Overlay (Orbiting 3D Stars + Spiral Swirls + Sweatdrop) =================
+      let dizzyUntilTs = 0;
+      let dizzyStartTs = 0;
+      let dizzyRaf = null;
+
+      function drawFivePointStar(ctx, cx, cy, outerR, innerR, rot) {
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = rot + (i * Math.PI) / 5 - Math.PI / 2;
+          const x = cx + Math.cos(a) * r;
+          const y = cy + Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawAnimeSpiral(ctx, cx, cy, maxR, rot, alpha) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = "#fff4d6";
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = "round";
+        ctx.shadowColor = "rgba(255, 180, 210, 0.85)";
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        const turns = 2.6;
+        const steps = 42;
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const a = u * turns * Math.PI * 2;
+          const r = u * maxR;
+          const x = Math.cos(a) * r;
+          const y = Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawSweatdrop(ctx, x, y, size, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = alpha;
+        const g = ctx.createLinearGradient(0, -size, 0, size);
+        g.addColorStop(0, "#e0f7ff");
+        g.addColorStop(1, "#60c5ff");
+        ctx.fillStyle = g;
+        ctx.strokeStyle = "rgba(255,255,255,0.85)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(0, -size * 1.15);
+        ctx.bezierCurveTo(size * 0.75, -size * 0.1, size * 0.85, size * 0.85, 0, size);
+        ctx.bezierCurveTo(-size * 0.85, size * 0.85, -size * 0.75, -size * 0.1, 0, -size * 1.15);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function startAnimeDizzyFx(durationMs = 4600) {
+        dizzyStartTs = performance.now();
+        dizzyUntilTs = dizzyStartTs + durationMs;
+        if (!dizzyRaf) dizzyRaf = requestAnimationFrame(tickDizzyFx);
+      }
+
+      function getLive2DEyeScreenCoords() {
+        if (!model || !model.internalModel || !model.internalModel.coreModel) return null;
+        try {
+          const moc = model.internalModel.coreModel._model;
+          if (!moc || !moc.drawables || !moc.parts || !moc.canvasinfo) return null;
+          const partIds = moc.parts.ids;
+          let eyePartIdx = -1;
+          for (let i = 0; i < partIds.length; i++) {
+            if (partIds[i] === "Part01EyeBall001" || /EyeBall/i.test(partIds[i])) {
+              eyePartIdx = i;
+              break;
+            }
+          }
+          if (eyePartIdx < 0) return null;
+
+          const pp = moc.drawables.parentPartIndices;
+          const vpos = moc.drawables.vertexPositions;
+          const ci = moc.canvasinfo;
+          const ppu = ci.PixelsPerUnit || 1;
+          const ox = ci.CanvasOriginX || 0;
+          const oy = ci.CanvasOriginY || 0;
+
+          const centers = [];
+          for (let d = 0; d < pp.length; d++) {
+            if (pp[d] !== eyePartIdx) continue;
+            const verts = vpos[d];
+            if (!verts || verts.length < 4) continue;
+            let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+            for (let k = 0; k < verts.length; k += 2) {
+              const vx = verts[k], vy = verts[k + 1];
+              if (vx < minX) minX = vx;
+              if (vx > maxX) maxX = vx;
+              if (vy < minY) minY = vy;
+              if (vy > maxY) maxY = vy;
+            }
+            const cx = (minX + maxX) * 0.5;
+            const cy = (minY + maxY) * 0.5;
+            const px = cx * ppu + ox;
+            const py = oy - cy * ppu;
+            const g = model.toGlobal(new PIXI.Point(px, py));
+            centers.push({ x: g.x, y: g.y, w: (maxX - minX) * ppu * Math.abs(model.scale.x) });
+          }
+          if (centers.length < 2) return null;
+
+          // Group drawables into left-cluster and right-cluster by X
+          centers.sort((a, b) => a.x - b.x);
+          const midX = (centers[0].x + centers[centers.length - 1].x) * 0.5;
+          const leftGroup = centers.filter((c) => c.x <= midX);
+          const rightGroup = centers.filter((c) => c.x > midX);
+          if (!leftGroup.length || !rightGroup.length) return null;
+
+          const avg = (arr) => ({
+            x: arr.reduce((s, c) => s + c.x, 0) / arr.length,
+            y: arr.reduce((s, c) => s + c.y, 0) / arr.length,
+          });
+          const L = avg(leftGroup);
+          const R = avg(rightGroup);
+          const dist = Math.hypot(R.x - L.x, R.y - L.y);
+          const angle = Math.atan2(R.y - L.y, R.x - L.x);
+          return { L, R, dist, angle };
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function drawAnimeXEye(ctx, cx, cy, r, rot, alpha) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rot);
+        ctx.globalAlpha = alpha;
+        ctx.lineCap = "round";
+        // Soft pale highlight halo so the X pops crisply against closed lashes
+        ctx.strokeStyle = "rgba(255, 245, 240, 0.88)";
+        ctx.lineWidth = Math.max(4.0, r * 0.48);
+        ctx.beginPath();
+        ctx.moveTo(-r, -r * 0.78);
+        ctx.lineTo(r, r * 0.78);
+        ctx.moveTo(r, -r * 0.78);
+        ctx.lineTo(-r, r * 0.78);
+        ctx.stroke();
+
+        // Crisp dark anime ink X stroke
+        ctx.strokeStyle = "#2b1d2e";
+        ctx.lineWidth = Math.max(2.4, r * 0.26);
+        ctx.beginPath();
+        ctx.moveTo(-r, -r * 0.78);
+        ctx.lineTo(r, r * 0.78);
+        ctx.moveTo(r, -r * 0.78);
+        ctx.lineTo(-r, r * 0.78);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function tickDizzyFx(now) {
+        const rem = dizzyUntilTs - now;
+        if (rem <= 0) {
+          dizzyRaf = null;
+          if (model) model.rotation = 0;
+          if (!sRaf) sCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+          return;
+        }
+        dizzyRaf = requestAnimationFrame(tickDizzyFx);
+
+        const elapsed = (now - dizzyStartTs) * 0.001;
+        // Smooth fade-in (0.25s) and fade-out (0.75s)
+        const env = Math.min(1, elapsed / 0.25) * Math.min(1, (rem * 0.001) / 0.75);
+
+        // Subtle off-balance body wobble on Live2D model rotation
+        if (model) {
+          model.rotation = Math.sin(elapsed * 3.1) * 0.048 * env;
+        }
+
+        // Only clear if sakura ticker isn't already clearing this frame
+        if (!sRaf) sCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        // Read EXACT live deformed Live2D eye mesh coordinates (pixel-locked through zoom/drag/head-turn!)
+        const exactEyes = getLive2DEyeScreenCoords();
+
+        let headX = window.innerWidth * 0.5;
+        let headY = window.innerHeight * 0.24;
+        let headW = window.innerWidth * 0.42;
+
+        if (exactEyes) {
+          headX = (exactEyes.L.x + exactEyes.R.x) * 0.5;
+          headY = (exactEyes.L.y + exactEyes.R.y) * 0.5 - exactEyes.dist * 1.45;
+          headW = exactEyes.dist * 2.75;
+        } else if (model) {
+          const b = model.getBounds();
+          if (b.width > 40 && b.height > 40) {
+            headX = b.x + b.width * 0.5;
+            headY = b.y + b.height * 0.10;
+            headW = Math.min(window.innerWidth * 0.72, b.width * 0.48);
+          }
+        }
+
+        // 0) Classic anime "X X" dizzy eyes pixel-locked onto Live2D eye mesh (0.14s - 3.85s)
+        if (exactEyes && elapsed >= 0.14 && elapsed <= 3.85) {
+          const xEnv = Math.min(1, (elapsed - 0.14) / 0.14) * Math.min(1, (3.85 - elapsed) / 0.25);
+          const pulse = 1.0 + 0.07 * Math.sin(elapsed * 9.0);
+          const r = Math.max(6, exactEyes.dist * 0.20) * pulse;
+          drawAnimeXEye(sCtx, exactEyes.L.x, exactEyes.L.y, r, exactEyes.angle, 0.96 * xEnv);
+          drawAnimeXEye(sCtx, exactEyes.R.x, exactEyes.R.y, r, exactEyes.angle, 0.96 * xEnv);
+        }
+
+        const rx = headW * 0.54;
+        const ry = headW * 0.15;
+        const tilt = Math.sin(elapsed * 2.4) * 0.12;
+
+        // 1) Soft luminous halo ring above head
+        sCtx.save();
+        sCtx.translate(headX, headY);
+        sCtx.rotate(tilt);
+        sCtx.globalAlpha = 0.28 * env;
+        sCtx.strokeStyle = "#ffe89e";
+        sCtx.lineWidth = 2;
+        sCtx.setLineDash([7, 9]);
+        sCtx.beginPath();
+        sCtx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        sCtx.stroke();
+        sCtx.restore();
+
+        // 2) 6 3D-perspective orbiting anime stars + twinkling sparkles
+        const starColors = ["#ffe45e", "#fff6a8", "#ffb7d5", "#ffe45e", "#a8e6ff", "#ffd166"];
+        const stars = [];
+        for (let i = 0; i < 6; i++) {
+          const a = elapsed * 3.4 + (i * Math.PI * 2) / 6;
+          const depth = Math.sin(a); // -1 (back) .. +1 (front)
+          const lx = Math.cos(a) * rx;
+          const ly = depth * ry;
+          const sx = headX + lx * Math.cos(tilt) - ly * Math.sin(tilt);
+          const sy = headY + lx * Math.sin(tilt) + ly * Math.cos(tilt);
+          const scale = 0.65 + 0.48 * ((depth + 1) * 0.5);
+          stars.push({ sx, sy, depth, scale, color: starColors[i], rot: elapsed * 4.2 + i });
+        }
+        stars.sort((a, b) => a.depth - b.depth);
+        for (const st of stars) {
+          sCtx.save();
+          sCtx.globalAlpha = (0.45 + 0.55 * ((st.depth + 1) * 0.5)) * env;
+          sCtx.fillStyle = st.color;
+          sCtx.shadowColor = st.color;
+          sCtx.shadowBlur = 12;
+          drawFivePointStar(sCtx, st.sx, st.sy, 11.5 * st.scale, 5.0 * st.scale, st.rot);
+          sCtx.restore();
+        }
+
+        // 3) Twin spinning manga "guru-guru" dizzy spirals near temples
+        const spiralY = headY + headW * 0.34;
+        const spiralOffset = headW * 0.52;
+        drawAnimeSpiral(sCtx, headX - spiralOffset, spiralY + Math.sin(elapsed * 3) * 5, 13, elapsed * 5.2, 0.72 * env);
+        drawAnimeSpiral(sCtx, headX + spiralOffset, spiralY - Math.sin(elapsed * 3) * 5, 13, -elapsed * 5.2, 0.72 * env);
+
+        // 4) Anime sweatdrop sliding down gently near right temple
+        const dropProgress = (elapsed * 0.65) % 1;
+        drawSweatdrop(
+          sCtx,
+          headX + headW * 0.36,
+          headY + headW * 0.16 + dropProgress * 26,
+          7.5,
+          Math.sin(dropProgress * Math.PI) * 0.85 * env
+        );
+      }
+
+      function onPhoneShaken() {
+        try { navigator.vibrate && navigator.vibrate([40, 35, 30, 50, 25, 65, 20]); } catch (_) {}
+        document.body.classList.remove("shaking");
+        void document.body.offsetWidth;
+        document.body.classList.add("shaking");
+        setTimeout(() => document.body.classList.remove("shaking"), 480);
+
+        if (model) {
+          shockMotionUntil = performance.now() + 4600;
+          try {
+            model.motion("DizzySpin", 0, 3); // Custom 27-curve dizzy wobble + spinning eyes!
+          } catch (_) {
+            model.motion("TapBody");
+          }
+          const emo = emotionMap.confused !== undefined ? "confused" : (emotionMap.shocked !== undefined ? "shocked" : "surprise");
+          if (emotionMap[emo] !== undefined) applyExpressionByIndex(emotionMap[emo], false);
+          clearTimeout(tapExpTimer);
+          tapExpTimer = setTimeout(() => {
+            if (!isPlayingAudio && emotionMap.neutral !== undefined) applyExpressionByIndex(emotionMap.neutral, false);
+          }, 4700);
+        }
+
+        startAnimeDizzyFx(4600);
+        showToast(t("dizzyToast"));
+
+        if (ws && ws.readyState === WebSocket.OPEN && !isRecording) {
+          ws.send(JSON.stringify({
+            type: "text-input",
+            text: "（システム動作：ご主人様がスマホを激しく揺らしました！目が回って星が見えるほどクラクラしています。日本語のセリフだけで、フラフラしながら可愛くツッコんでね）",
+            images: [],
+          }));
+          statusText.textContent = t("dizzyStatus");
+        }
+      }
+
+      // ================= Pupil / Eye-Contact Tracking (MediaPipe FaceLandmarker) =================
+      const btnEye = document.getElementById("btn-eye");
+      const eyeVideo = document.getElementById("eye-video");
+      const eyeCanvas = document.createElement("canvas");
+      const eyeCtx = eyeCanvas.getContext("2d", { willReadFrequently: true });
+      let faceLandmarker = null;
+      let visionModule = null;
+      let visionFileset = null;
+      let eyeDelegate = "GPU";
+      let gpuEmptyStreak = 0;
+      let eyeStream = null;
+      let eyeLoopTimer = null;
+      let eyeLoading = false;
+      let eyeContactMs = 0;
+      let peekMs = 0;
+      let smileMs = 0;
+      let winkLeftMs = 0;
+      let winkRightMs = 0;
+      let lookAwayMs = 0;
+      let notLookingMs = 0;   // Face present but looking away (30s doze, 1m pout, 5m sad)
+      let noFaceMs = 0;       // Completely absent from camera (1m scared/lost)
+      let dozeTriggered = false;
+      let lastDozeTs = 0;
+      let neglectStage = 0;   // 0=none, 1=pout(1m), 2=sad(5m)
+      let absentTriggered = false;
+      let wasLookingAtMao = false;
+      let lastEyeDetectTs = 0;
+      let lastBlushTs = 0;
+      let lastSmugTs = 0;
+      let lastSmileTs = 0;
+      let lastWinkTs = 0;
+      let lastSmugIdx = -1;
+      let lastDetectStamp = 0;
+      let wanderPhase = 0;
+      const SMUG_TOASTS = [
+        "😏 抓到你在偷瞄了喔～（ドヤ顔）",
+        "😏 哼哼～明明就在偷看我對吧？",
+        "😏 想看就直接看嘛，偷瞄被我發現囉！",
+        "😏 欸～用眼角偷瞄我，以為我沒看到嗎？",
+      ];
+
+      const FACE_MODEL_URL =
+        "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+      const GESTURE_MODEL_URL =
+        "https://storage.googleapis.com/mediapipe-models/gesture_recognizer/gesture_recognizer/float16/1/gesture_recognizer.task";
+      let gestureRecognizer = null;
+      let gestureLoading = false;
+      let gestureTickToggle = 0;
+      let lastHandCandidate = "";
+      let handCandidateStreak = 0;
+      let lastAnyGestureTs = 0;
+      const lastGestureTsMap = {};
+      const shutterFlashEl = document.getElementById("shutter-flash");
+
+      async function ensureGestureRecognizer() {
+        if (gestureRecognizer || gestureLoading || !visionModule || !visionFileset) return;
+        gestureLoading = true;
+        try {
+          try {
+            gestureRecognizer = await visionModule.GestureRecognizer.createFromOptions(visionFileset, {
+              baseOptions: { modelAssetPath: GESTURE_MODEL_URL, delegate: "GPU" },
+              runningMode: "VIDEO",
+              numHands: 2,
+              minHandDetectionConfidence: 0.55,
+              minHandPresenceConfidence: 0.55,
+              minTrackingConfidence: 0.50,
+            });
+          } catch (_) {
+            gestureRecognizer = await visionModule.GestureRecognizer.createFromOptions(visionFileset, {
+              baseOptions: { modelAssetPath: GESTURE_MODEL_URL, delegate: "CPU" },
+              runningMode: "VIDEO",
+              numHands: 2,
+              minHandDetectionConfidence: 0.55,
+              minHandPresenceConfidence: 0.55,
+              minTrackingConfidence: 0.50,
+            });
+          }
+        } catch (e) {
+          console.warn("GestureRecognizer init failed:", e);
+        } finally {
+          gestureLoading = false;
+        }
+      }
+
+      // Custom 21-landmark geometric detectors for Finger Heart, OK Sign, and Both-Hands-Up
+      function detectCustomHandGesture(res) {
+        const hands = res.landmarks || [];
+        if (hands.length === 0) return null;
+
+        // 1) Both hands raised high -> Banzai / Double Cheer!
+        if (hands.length >= 2) {
+          const y0 = hands[0][9].y;
+          const y1 = hands[1][9].y;
+          if (y0 < 0.58 && y1 < 0.58) return "Both_Hands_Up";
+        }
+
+        // 2) Single-hand geometric checks (Finger Heart & OK Sign)
+        const lm = hands[0];
+        const dist = (a, b) => Math.hypot(lm[a].x - lm[b].x, lm[a].y - lm[b].y);
+        const palm = Math.max(0.05, dist(0, 9));
+        const thumbIndex = dist(4, 8) / palm;
+        const midOpen = dist(12, 0) > dist(10, 0) * 1.12;
+        const ringOpen = dist(16, 0) > dist(14, 0) * 1.12;
+        const pinkyOpen = dist(20, 0) > dist(18, 0) * 1.12;
+
+        // OK sign: thumb & index tips touch/circle, other 3 fingers extended
+        if (thumbIndex < 0.42 && midOpen && ringOpen && pinkyOpen) {
+          return "OK_Sign";
+        }
+        // Korean Finger Heart: thumb & index tips close/crossed, other 3 fingers curled
+        if (thumbIndex < 0.48 && !midOpen && !ringOpen && !pinkyOpen && lm[8].y < lm[5].y + 0.08) {
+          return "Finger_Heart";
+        }
+
+        // 3) MediaPipe built-in gesture classification
+        const g = res.gestures && res.gestures[0] && res.gestures[0][0];
+        if (g && g.categoryName && g.categoryName !== "None" && g.score >= 0.62) {
+          return g.categoryName;
+        }
+        return null;
+      }
+
+      function triggerHandGestureReaction(gestureName) {
+        if (!model || isPlayingAudio || performance.now() < shockMotionUntil) return;
+        const now = performance.now();
+        if (now - lastAnyGestureTs < 1800) return;
+        if (lastGestureTsMap[gestureName] && now - lastGestureTsMap[gestureName] < 3800) return;
+        lastAnyGestureTs = now;
+        lastGestureTsMap[gestureName] = now;
+
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const playGroup = (group) => {
+          const defs = model.internalModel?.motionManager?.definitions?.[group];
+          if (!defs || !defs.length) return;
+          let mIdx = Math.floor(Math.random() * defs.length);
+          if (defs.length > 1 && mIdx === lastMotionIdxByGroup[group]) mIdx = (mIdx + 1) % defs.length;
+          lastMotionIdxByGroup[group] = mIdx;
+          voiceCommandLockUntil = now + 2600;
+          try { model.motion(group, mIdx, 3); } catch (_) {}
+        };
+        const setEmo = (keys, holdMs = 3000) => {
+          const avail = keys.filter((k) => emotionMap[k] !== undefined);
+          if (!avail.length) return;
+          const pick = avail[Math.floor(Math.random() * avail.length)];
+          applyExpressionByIndex(emotionMap[pick], false);
+          clearTimeout(tapExpTimer);
+          tapExpTimer = setTimeout(() => {
+            if (!isPlayingAudio && emotionMap.neutral !== undefined) applyExpressionByIndex(emotionMap.neutral, false);
+          }, holdMs);
+        };
+
+        switch (gestureName) {
+          case "Victory": // ✌️ Peace sign -> Polaroid selfie pose + wink + shutter flash!
+            setEmo(["wink_left", "wink_right", "joy"], 3000);
+            playGroup("SmugPose");
+            shutterFlashEl.classList.remove("snap");
+            void shutterFlashEl.offsetWidth;
+            shutterFlashEl.classList.add("snap");
+            spawnThemedParticles(w * 0.5, h * 0.34, "star", 14);
+            try { navigator.vibrate && navigator.vibrate([12, 35, 18]); } catch (_) {}
+            break;
+
+          case "Thumb_Up": // 👍 Thumbs up -> Proud & delighted!
+            setEmo(["excited", "proud", "joy"], 3000);
+            playGroup("ProudChest");
+            spawnThemedParticles(w * 0.5, h * 0.34, "star", 16);
+            try { navigator.vibrate && navigator.vibrate([15, 25, 15]); } catch (_) {}
+            break;
+
+          case "Thumb_Down": // 👎 Thumbs down -> Sulky pout + comic anger pop!
+            setEmo(["pout", "disappointed", "anger"], 3200);
+            playGroup("PoutTurnAway");
+            spawnThemedParticles(w * 0.56, h * 0.28, "anger", 7);
+            try { navigator.vibrate && navigator.vibrate([25, 45, 25]); } catch (_) {}
+            break;
+
+          case "Open_Palm": // 🖐️ Open palm wave -> Warm wave back + sakura!
+            setEmo(["joy", "relieved"], 2800);
+            playGroup("WaveGreet");
+            spawnSakura(w * 0.5, h * 0.36, 12);
+            try { navigator.vibrate && navigator.vibrate(14); } catch (_) {}
+            break;
+
+          case "Closed_Fist": // ✊ Fist pump -> Determined cheer!
+            setEmo(["determined", "proud", "excited"], 2800);
+            playGroup("NodAgree");
+            spawnThemedParticles(w * 0.5, h * 0.38, "star", 10);
+            try { navigator.vibrate && navigator.vibrate(22); } catch (_) {}
+            break;
+
+          case "Pointing_Up": // ☝️ Pointing up -> Curious lean & attentive listening!
+            setEmo(["curious", "thinking"], 2800);
+            playGroup("CuriousLean");
+            try { navigator.vibrate && navigator.vibrate(10); } catch (_) {}
+            break;
+
+          case "ILoveYou": // 🤟 I Love You -> Heart explosion + bashful love sway!
+            setEmo(["love", "shy"], 3400);
+            playGroup("LoveSway");
+            spawnThemedParticles(w * 0.5, h * 0.36, "heart", 20);
+            try { navigator.vibrate && navigator.vibrate([14, 55, 14, 55, 24]); } catch (_) {}
+            break;
+
+          case "Finger_Heart": // 🫰 Korean finger heart -> Bashful blush + floating hearts!
+            setEmo(["love", "embarrassed", "shy"], 3400);
+            playGroup("ShyFidget");
+            spawnThemedParticles(w * 0.5, h * 0.38, "heart", 16);
+            try { navigator.vibrate && navigator.vibrate([12, 50, 18]); } catch (_) {}
+            break;
+
+          case "OK_Sign": // 👌 OK sign -> Cheerful wink + nod!
+            setEmo(["wink_right", "joy"], 2600);
+            playGroup("NodAgree");
+            spawnThemedParticles(w * 0.5, h * 0.34, "star", 10);
+            try { navigator.vibrate && navigator.vibrate(14); } catch (_) {}
+            break;
+
+          case "Both_Hands_Up": // 🙌 Both hands raised -> Banzai cheer + sakura celebration!
+            setEmo(["excited", "tears_of_joy"], 3400);
+            playGroup("ExcitedCheer");
+            spawnSakura(w * 0.5, h * 0.30, 22);
+            spawnThemedParticles(w * 0.5, h * 0.30, "star", 12);
+            try { navigator.vibrate && navigator.vibrate([18, 30, 18, 30, 28]); } catch (_) {}
+            break;
+        }
+      }
+
+      async function createLandmarker(delegate) {
+        if (!visionModule) {
+          visionModule = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm");
+          visionFileset = await visionModule.FilesetResolver.forVisionTasks(
+            "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+          );
+        }
+        return await visionModule.FaceLandmarker.createFromOptions(visionFileset, {
+          baseOptions: { modelAssetPath: FACE_MODEL_URL, delegate },
+          runningMode: "VIDEO",
+          numFaces: 1,
+          minFaceDetectionConfidence: 0.35,
+          minFacePresenceConfidence: 0.35,
+          minTrackingConfidence: 0.35,
+          outputFaceBlendshapes: true,
+        });
+      }
+
+      async function ensureFaceLandmarker() {
+        if (faceLandmarker) return faceLandmarker;
+        showToast(t("eyeLoadToast"));
+        try {
+          eyeDelegate = "GPU";
+          faceLandmarker = await createLandmarker("GPU");
+        } catch (gpuErr) {
+          console.warn("GPU delegate fallback to CPU:", gpuErr);
+          eyeDelegate = "CPU";
+          faceLandmarker = await createLandmarker("CPU");
+        }
+        // Lazily warm up hand GestureRecognizer right after FaceLandmarker
+        ensureGestureRecognizer();
+        return faceLandmarker;
+      }
+
+      async function fallbackEyeToCPU() {
+        if (eyeDelegate === "CPU" || eyeLoading) return;
+        eyeLoading = true;
+        try {
+          eyeDelegate = "CPU";
+          const old = faceLandmarker;
+          faceLandmarker = await createLandmarker("CPU");
+          try { old && old.close && old.close(); } catch (_) {}
+          showToast(t("eyeCpuToast"));
+        } catch (e) {
+          console.warn("CPU fallback failed:", e);
+        } finally {
+          eyeLoading = false;
+        }
+      }
+
+      function stopEyeTracking(silent) {
+        eyeTrackEnabled = false;
+        gazeActiveSmooth = false;
+        eyeContactMs = 0;
+        peekMs = 0;
+        smileMs = 0;
+        winkLeftMs = 0;
+        winkRightMs = 0;
+        lookAwayMs = 0;
+        notLookingMs = 0;
+        noFaceMs = 0;
+        dozeTriggered = false;
+        lastDozeTs = 0;
+        neglectStage = 0;
+        absentTriggered = false;
+        wasLookingAtMao = false;
+        clearTimeout(eyeLoopTimer);
+        eyeLoopTimer = null;
+        if (eyeStream) {
+          eyeStream.getTracks().forEach((t) => t.stop());
+          eyeStream = null;
+        }
+        eyeVideo.srcObject = null;
+        btnEye.classList.remove("eye-active", "eye-locked", "eye-smug");
+        if (isIdleStatus() && statusText.textContent !== t("idle")) {
+          statusText.textContent = t("idle");
+        }
+        if (!silent) showToast(t("eyeOffToast"));
+      }
+
+      function isIdleStatus() {
+        const s = statusText.textContent;
+        return (
+          s === t("idle") ||
+          s === "待命" ||
+          s === "待機中" ||
+          s === "Ready" ||
+          s.startsWith("✨") ||
+          s.startsWith("💫")
+        );
+      }
+
+      function wakeUpFromDoze() {
+        dozeTriggered = false;
+        notLookingMs = 0;
+        neglectStage = 0;
+        if (!model || isPlayingAudio) return;
+        shockMotionUntil = performance.now() + 2800;
+        // Immediately clear sleepy expression so eyelids are NEVER held shut
+        if (emotionMap.neutral !== undefined) applyExpressionByIndex(emotionMap.neutral, false);
+        try { model.motion("WakeUpRub", 0, 3); } catch (_) {}
+        try { navigator.vibrate && navigator.vibrate([16, 30, 14]); } catch (_) {}
+        clearTimeout(tapExpTimer);
+        tapExpTimer = setTimeout(() => {
+          if (!isPlayingAudio && model && model.internalModel && model.internalModel.coreModel) {
+            try {
+              model.internalModel.coreModel.setParameterValueById("ParamEyeLOpen", 1.0);
+              model.internalModel.coreModel.setParameterValueById("ParamEyeROpen", 1.0);
+            } catch (_) {}
+            if (emotionMap.neutral !== undefined) applyExpressionByIndex(emotionMap.neutral, false);
+          }
+        }, 2850);
+      }
+
+      function runEyeDetectTick() {
+        if (!eyeTrackEnabled) return;
+        const scheduleNext = () => {
+          eyeLoopTimer = setTimeout(runEyeDetectTick, 80); // ~12.5 FPS to keep S25 cool
+        };
+
+        if (document.hidden || !faceLandmarker || eyeLoading || eyeVideo.readyState < 2 || !eyeVideo.videoWidth) {
+          scheduleNext();
+          return;
+        }
+
+        const now = performance.now();
+        const ts = Math.max(lastDetectStamp + 1, Math.round(now));
+        lastDetectStamp = ts;
+        try {
+          // Draw to 2D canvas so Android Chrome always decodes + applies front-camera rotation
+          const vw = eyeVideo.videoWidth;
+          const vh = eyeVideo.videoHeight;
+          const maxSide = 256;
+          const scale = Math.min(1, maxSide / Math.max(vw, vh));
+          const cw = Math.max(64, Math.round(vw * scale));
+          const ch = Math.max(64, Math.round(vh * scale));
+          if (eyeCanvas.width !== cw || eyeCanvas.height !== ch) {
+            eyeCanvas.width = cw;
+            eyeCanvas.height = ch;
+          }
+          eyeCtx.drawImage(eyeVideo, 0, 0, cw, ch);
+
+          const res = faceLandmarker.detectForVideo(eyeCanvas, ts);
+          const dt = lastEyeDetectTs ? Math.min(300, now - lastEyeDetectTs) : 80;
+          lastEyeDetectTs = now;
+
+          // Staggered ~6.25 FPS hand gesture recognition on the same 256px canvas (keeps S25 cool)
+          gestureTickToggle = (gestureTickToggle + 1) % 2;
+          if (gestureTickToggle === 0 && gestureRecognizer && !isPlayingAudio) {
+            try {
+              const gRes = gestureRecognizer.recognizeForVideo(eyeCanvas, ts);
+              const detected = detectCustomHandGesture(gRes);
+              if (detected && detected === lastHandCandidate) {
+                handCandidateStreak++;
+                if (handCandidateStreak === 2) {
+                  triggerHandGestureReaction(detected);
+                }
+              } else {
+                lastHandCandidate = detected || "";
+                handCandidateStreak = detected ? 1 : 0;
+              }
+            } catch (_) {}
+          }
+
+          const lms = res.faceLandmarks && res.faceLandmarks[0];
+          if (lms && lms.length >= 468) {
+            gpuEmptyStreak = 0;
+            hasEverSeenFace = true;
+            // User returned into camera view after being absent!
+            if (absentTriggered) {
+              absentTriggered = false;
+              noFaceMs = 0;
+              const backEmo = emotionMap.relieved !== undefined ? "relieved" : (emotionMap.tears_of_joy !== undefined ? "tears_of_joy" : "joy");
+              if (!isPlayingAudio && emotionMap[backEmo] !== undefined) applyExpressionByIndex(emotionMap[backEmo]);
+              clearTimeout(tapExpTimer);
+              tapExpTimer = setTimeout(() => {
+                if (!isPlayingAudio && emotionMap.neutral !== undefined) applyExpressionByIndex(emotionMap.neutral);
+              }, 2800);
+            } else {
+              noFaceMs = 0;
+            }
+              // Pupil / iris centers (468 left, 473 right) with fallback to eye corners
+              const lIris = lms[468] || lms[159];
+              const rIris = lms[473] || lms[386];
+              const midX = (lIris.x + rIris.x) * 0.5;
+              const midY = (lIris.y + rIris.y) * 0.5;
+
+              // Head yaw & pitch approximation
+              const nose = lms[1];
+              const leftCheek = lms[234];
+              const rightCheek = lms[454];
+              const forehead = lms[10];
+              const chin = lms[152];
+              const distL = Math.abs(nose.x - leftCheek.x);
+              const distR = Math.abs(rightCheek.x - nose.x);
+              const yawRatio = (distL - distR) / (distL + distR + 1e-5);
+              const pitchRatio = (nose.y - forehead.y) / (Math.abs(chin.y - forehead.y) + 1e-5) - 0.52;
+
+              // Eye gaze, blink, smile & wink blendshapes
+              let lookHoriz = 0;
+              let lookVert = 0;
+              let blinkAvg = 0;
+              let lBlink = 0;
+              let rBlink = 0;
+              let smileAvg = 0;
+              const cats = res.faceBlendshapes && res.faceBlendshapes[0] && res.faceBlendshapes[0].categories;
+              if (cats) {
+                const bs = {};
+                for (let i = 0; i < cats.length; i++) bs[cats[i].categoryName] = cats[i].score;
+                const lOut = bs.eyeLookOutLeft || 0;
+                const lIn = bs.eyeLookInLeft || 0;
+                const rOut = bs.eyeLookOutRight || 0;
+                const rIn = bs.eyeLookInRight || 0;
+                const lUp = bs.eyeLookUpLeft || 0;
+                const rUp = bs.eyeLookUpRight || 0;
+                const lDn = bs.eyeLookDownLeft || 0;
+                const rDn = bs.eyeLookDownRight || 0;
+                lookHoriz = ((lOut + rIn) - (lIn + rOut)) * 0.5;
+                lookVert = ((lUp + rUp) - (lDn + rDn)) * 0.5;
+                lBlink = bs.eyeBlinkLeft || 0;
+                rBlink = bs.eyeBlinkRight || 0;
+                blinkAvg = (lBlink + rBlink) * 0.5;
+                smileAvg = ((bs.mouthSmileLeft || 0) + (bs.mouthSmileRight || 0)) * 0.5;
+              }
+
+              // ---- User Expression Mirroring: Wink & Smile ----
+              const w = window.innerWidth;
+              const h = window.innerHeight;
+              let mirroredExprTriggered = false;
+
+              if (!isPlayingAudio && isIdleStatus()) {
+                // 1) Wink detection (one eye closed >0.55 while other open <0.30, held >=220ms)
+                const isUserLeftWink = lBlink > 0.55 && rBlink < 0.30;
+                const isUserRightWink = rBlink > 0.55 && lBlink < 0.30;
+                winkLeftMs = isUserLeftWink ? winkLeftMs + dt : 0;
+                winkRightMs = isUserRightWink ? winkRightMs + dt : 0;
+
+                if ((winkLeftMs >= 220 || winkRightMs >= 220) && now - lastWinkTs > 2800) {
+                  lastWinkTs = now;
+                  const mirroredKey = winkLeftMs >= 220
+                    ? (emotionMap.wink_right !== undefined ? "wink_right" : "wink_left")
+                    : (emotionMap.wink_left !== undefined ? "wink_left" : "wink_right");
+                  winkLeftMs = 0;
+                  winkRightMs = 0;
+                  eyeContactMs = 0;
+                  peekMs = 0;
+                  if (emotionMap[mirroredKey] !== undefined) applyExpressionByIndex(emotionMap[mirroredKey], true);
+                  spawnSakura(w * 0.5, h * 0.34, 5);
+                  try { navigator.vibrate && navigator.vibrate(14); } catch (_) {}
+                  mirroredExprTriggered = true;
+                  clearTimeout(tapExpTimer);
+                  tapExpTimer = setTimeout(() => {
+                    if (!isPlayingAudio && emotionMap.neutral !== undefined) {
+                      applyExpressionByIndex(emotionMap.neutral);
+                    }
+                  }, 2600);
+                }
+
+                // 2) Smile detection (both mouth corners smiling >0.42, held >=350ms)
+                if (!mirroredExprTriggered) {
+                  smileMs = smileAvg > 0.42 ? smileMs + dt : Math.max(0, smileMs - dt * 2);
+                  if (smileMs >= 350 && now - lastSmileTs > 4500 && now - lastWinkTs > 1200) {
+                    lastSmileTs = now;
+                    smileMs = 0;
+                    eyeContactMs = 0;
+                    peekMs = 0;
+                    const smilePool = ["joy", "excited", "relieved"].filter((k) => emotionMap[k] !== undefined);
+                    const smileKey = smilePool.length ? smilePool[Math.floor(Math.random() * smilePool.length)] : "joy";
+                    if (emotionMap[smileKey] !== undefined) applyExpressionByIndex(emotionMap[smileKey], true);
+                    spawnSakura(w * 0.5, h * 0.36, 6);
+                    try { navigator.vibrate && navigator.vibrate(12); } catch (_) {}
+                    mirroredExprTriggered = true;
+                    clearTimeout(tapExpTimer);
+                    tapExpTimer = setTimeout(() => {
+                      if (!isPlayingAudio && emotionMap.neutral !== undefined) {
+                        applyExpressionByIndex(emotionMap.neutral);
+                      }
+                    }, 3000);
+                  }
+                }
+              }
+
+              // 3-zone gaze detection:
+              // 1) Direct eye contact (正面對視)
+              // 2) Side-eye / peeking (斜視偷瞄 -> ドヤ顔!)
+              // 3) Looking away (真的沒在看)
+              const eyesOpen = blinkAvg < 0.76;
+              const pitchOk = pitchRatio > -0.42 && pitchRatio < 0.48;
+              const vertOk = lookVert > -0.82 && lookVert < 0.62;
+              const absYaw = Math.abs(yawRatio);
+              const absHoriz = Math.abs(lookHoriz);
+
+              const isDirectContact = eyesOpen && pitchOk && vertOk && absYaw < 0.34 && absHoriz < 0.34;
+              const isPeeking =
+                !isDirectContact &&
+                eyesOpen &&
+                pitchOk &&
+                lookVert > -0.88 && lookVert < 0.72 &&
+                absYaw < 0.78 &&
+                absHoriz < 0.86;
+
+              gazeActiveSmooth = true;
+
+              if (isDirectContact) {
+                // High-gain normalized [-1, 1] tracking so head, body & pupils clearly follow you!
+                // Front camera is mirrored: user moving right => midX decreases => +X
+                gazeTargetX = Math.max(-1, Math.min(1, (0.5 - midX) * 4.2));
+                gazeTargetY = Math.max(-1, Math.min(1, (0.46 - midY) * 3.8));
+
+                btnEye.classList.add("eye-locked");
+                btnEye.classList.remove("eye-smug");
+
+                // If Mao was dozing off -> startled wake-up + rub eyes + open eyes wide!
+                if (dozeTriggered) {
+                  wakeUpFromDoze();
+                } else if (neglectStage > 0) {
+                  neglectStage = 0;
+                  notLookingMs = 0;
+                  shockMotionUntil = 0;
+                  if (!isPlayingAudio) {
+                    const perkEmo = emotionMap.relieved !== undefined ? "relieved" : "joy";
+                    if (emotionMap[perkEmo] !== undefined) applyExpressionByIndex(emotionMap[perkEmo]);
+                    clearTimeout(tapExpTimer);
+                    tapExpTimer = setTimeout(() => {
+                      if (!isPlayingAudio && emotionMap.neutral !== undefined) applyExpressionByIndex(emotionMap.neutral);
+                    }, 2600);
+                  }
+                } else {
+                  notLookingMs = 0;
+                }
+
+                // Instant subtle greeting when user looks back after looking away >1.5s
+                if (!wasLookingAtMao && lookAwayMs > 1500 && !isPlayingAudio && isIdleStatus() && now > shockMotionUntil) {
+                  const greetEmo = emotionMap.curious !== undefined ? "curious" : (emotionMap.joy !== undefined ? "joy" : null);
+                  if (greetEmo && emotionMap[greetEmo] !== undefined) applyExpressionByIndex(emotionMap[greetEmo]);
+                  try { navigator.vibrate && navigator.vibrate(10); } catch (_) {}
+                }
+                wasLookingAtMao = true;
+                lookAwayMs = 0;
+                peekMs = Math.max(0, peekMs - dt * 2);
+                eyeContactMs += dt;
+
+                // Cute shy blush easter egg after 2.5s continuous direct eye contact (15s cooldown)
+                if (
+                  eyeContactMs >= 2500 &&
+                  now - lastBlushTs > 15000 &&
+                  !isPlayingAudio &&
+                  isIdleStatus() &&
+                  now > shockMotionUntil
+                ) {
+                  lastBlushTs = now;
+                  eyeContactMs = 0;
+                  const shyPool = ["shy", "embarrassed", "love"].filter((k) => emotionMap[k] !== undefined);
+                  const shyKey = shyPool.length ? shyPool[Math.floor(Math.random() * shyPool.length)] : "joy";
+                  if (emotionMap[shyKey] !== undefined) applyExpressionByIndex(emotionMap[shyKey], true);
+                  spawnSakura(w * 0.5, h * 0.34, 8);
+                  try { navigator.vibrate && navigator.vibrate([12, 60, 12]); } catch (_) {}
+                  clearTimeout(tapExpTimer);
+                  tapExpTimer = setTimeout(() => {
+                    if (!isPlayingAudio && emotionMap.neutral !== undefined) {
+                      applyExpressionByIndex(emotionMap.neutral);
+                    }
+                  }, 3200);
+                }
+              } else if (isPeeking) {
+                // Caught peeking / side-eyeing! Mao locks right onto your peeking eyes with ドヤ顔!
+                gazeTargetX = Math.max(-1, Math.min(1, (0.5 - midX) * 4.2));
+                gazeTargetY = Math.max(-1, Math.min(1, (0.46 - midY) * 3.8));
+
+                btnEye.classList.remove("eye-locked");
+                btnEye.classList.add("eye-smug");
+
+                if (dozeTriggered) {
+                  wakeUpFromDoze();
+                }
+                wasLookingAtMao = true;
+                lookAwayMs = 0;
+                notLookingMs = 0;
+                if (neglectStage > 0) neglectStage = 0;
+                eyeContactMs = Math.max(0, eyeContactMs - dt);
+                peekMs += dt;
+
+                // Trigger ドヤ顔 suite after 0.65s of peeking (7s cooldown)
+                if (
+                  peekMs >= 650 &&
+                  now - lastSmugTs > 7000 &&
+                  !isPlayingAudio &&
+                  isIdleStatus() &&
+                  now > shockMotionUntil
+                ) {
+                  lastSmugTs = now;
+                  peekMs = 0;
+                  const smugKeys = ["smirk", "proud", "teasing", "flirty", "wink_left", "wink_right"]
+                    .filter((k) => emotionMap[k] !== undefined);
+                  if (smugKeys.length > 0) {
+                    let pick = Math.floor(Math.random() * smugKeys.length);
+                    if (smugKeys.length > 1 && pick === lastSmugIdx) pick = (pick + 1) % smugKeys.length;
+                    lastSmugIdx = pick;
+                    applyExpressionByIndex(emotionMap[smugKeys[pick]], true);
+                  }
+                  try { navigator.vibrate && navigator.vibrate([14, 35, 24]); } catch (_) {}
+                  clearTimeout(tapExpTimer);
+                  tapExpTimer = setTimeout(() => {
+                    if (!isPlayingAudio && emotionMap.neutral !== undefined) {
+                      applyExpressionByIndex(emotionMap.neutral);
+                    }
+                  }, 3200);
+                }
+              } else {
+                // User is in camera view but NOT looking at Mao
+                btnEye.classList.remove("eye-locked", "eye-smug");
+                wasLookingAtMao = false;
+                lookAwayMs += dt;
+                if (!isPlayingAudio && !isRecording) notLookingMs += dt;
+                eyeContactMs = Math.max(0, eyeContactMs - dt * 2);
+                peekMs = Math.max(0, peekMs - dt * 2);
+
+                // Neglect Level 0.5: 30s not looking (while user still in camera) -> doze off / nod off!
+                if (notLookingMs >= 30000 && notLookingMs < 60000 && neglectStage === 0) {
+                  if (!dozeTriggered || now - lastDozeTs > 6500) {
+                    dozeTriggered = true;
+                    lastDozeTs = now;
+                    if (!isPlayingAudio && model) {
+                      shockMotionUntil = performance.now() + 4200;
+                      try { model.motion("DozeOff", 0, 3); } catch (_) {}
+                      const sleepyEmo = emotionMap.sleepy !== undefined ? "sleepy" : "bored";
+                      if (emotionMap[sleepyEmo] !== undefined) applyExpressionByIndex(emotionMap[sleepyEmo]);
+                    }
+                  }
+                }
+                // Neglect Level 1: 1 min not looking -> pout / sulk
+                else if (notLookingMs >= 60000 && neglectStage < 1) {
+                  dozeTriggered = false;
+                  shockMotionUntil = 0;
+                  neglectStage = 1;
+                  const poutEmo = emotionMap.pout !== undefined ? "pout" : "disappointed";
+                  if (!isPlayingAudio && emotionMap[poutEmo] !== undefined) applyExpressionByIndex(emotionMap[poutEmo], true);
+                  try { navigator.vibrate && navigator.vibrate([16, 40, 16]); } catch (_) {}
+                  if (hasUserChatted && ws && ws.readyState === WebSocket.OPEN && !isPlayingAudio && !isRecording) {
+                    ws.send(JSON.stringify({
+                      type: "text-input",
+                      text: "（システム動作：ご主人様が1分間ずっとよそ見をして、あなたを見てくれません！日本語のセリフだけで、ぷくっと拗ねて可愛く抗議してね）",
+                      images: [],
+                    }));
+                  }
+                }
+                // Neglect Level 2: 5 min not looking -> sad / self-doubt
+                else if (notLookingMs >= 300000 && neglectStage < 2) {
+                  neglectStage = 2;
+                  const sadEmo = emotionMap.sadness !== undefined ? "sadness" : (emotionMap.crying !== undefined ? "crying" : "disappointed");
+                  if (!isPlayingAudio && emotionMap[sadEmo] !== undefined) applyExpressionByIndex(emotionMap[sadEmo], true);
+                  try { navigator.vibrate && navigator.vibrate(25); } catch (_) {}
+                  if (hasUserChatted && ws && ws.readyState === WebSocket.OPEN && !isPlayingAudio && !isRecording) {
+                    ws.send(JSON.stringify({
+                      type: "text-input",
+                      text: "（システム動作：ご主人様が5分間もあなたを見てくれず、すごく寂しくて「私、飽きられちゃったのかな…」と落ち込んでいます。日本語のセリフだけで、少し悲しそうに小声で聞いてね）",
+                      images: [],
+                    }));
+                  }
+                }
+
+                wanderPhase += 0.12;
+                const awayDir = Math.abs(yawRatio) > 0.18 ? (yawRatio > 0 ? 1 : -1) : (Math.sin(wanderPhase) >= 0 ? 1 : -1);
+                gazeTargetX = awayDir * 0.85;
+                gazeTargetY = neglectStage === 2 ? -0.55 : (-0.32 + Math.cos(wanderPhase * 0.7) * 0.15);
+              }
+            } else {
+              // No face in view -> only count absence timer if camera has actually seen the user's face before
+              btnEye.classList.remove("eye-locked", "eye-smug");
+              wasLookingAtMao = false;
+              lookAwayMs += dt;
+              if (hasEverSeenFace && !isPlayingAudio && !isRecording) noFaceMs += dt;
+              eyeContactMs = 0;
+              peekMs = 0;
+
+              if (hasEverSeenFace && noFaceMs >= 60000 && !absentTriggered) {
+                absentTriggered = true;
+                const scaredEmo = emotionMap.scared !== undefined ? "scared" : (emotionMap.confused !== undefined ? "confused" : "crying");
+                if (!isPlayingAudio && emotionMap[scaredEmo] !== undefined) applyExpressionByIndex(emotionMap[scaredEmo], true);
+                try { navigator.vibrate && navigator.vibrate([20, 50, 20, 50, 20]); } catch (_) {}
+                if (hasUserChatted && ws && ws.readyState === WebSocket.OPEN && !isPlayingAudio && !isRecording) {
+                  ws.send(JSON.stringify({
+                    type: "text-input",
+                    text: "（システム動作：1分間カメラの前にご主人様の姿が全く見えません！一人ぼっちで不安で怖くなっています。日本語のセリフだけで、少し震えながらご主人様を探して呼んでね）",
+                    images: [],
+                  }));
+                }
+              }
+
+              wanderPhase += absentTriggered ? 0.22 : 0.08;
+              gazeActiveSmooth = true;
+              gazeTargetX = Math.sin(wanderPhase) * (absentTriggered ? 0.92 : 0.75);
+              gazeTargetY = absentTriggered ? (-0.15 + Math.cos(wanderPhase * 1.4) * 0.25) : -0.25;
+              if (eyeDelegate === "GPU") {
+                gpuEmptyStreak++;
+                if (gpuEmptyStreak === 18) fallbackEyeToCPU();
+              }
+            }
+        } catch (e) {
+          console.warn("Eye detect error:", e);
+        }
+        scheduleNext();
+      }
+
+      async function toggleEyeTracking() {
+        if (eyeLoading) return;
+        if (eyeTrackEnabled) {
+          stopEyeTracking(false);
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast(t("eyeUnsupported"));
+          return;
+        }
+        eyeLoading = true;
+        try {
+          await ensureFaceLandmarker();
+          eyeStream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: "user",
+              width: { ideal: 320 },
+              height: { ideal: 240 },
+              frameRate: { ideal: 15, max: 20 },
+            },
+            audio: false,
+          });
+          eyeVideo.srcObject = eyeStream;
+          await eyeVideo.play();
+          eyeTrackEnabled = true;
+          gpuEmptyStreak = 0;
+          lastEyeDetectTs = performance.now();
+          btnEye.classList.add("eye-active");
+          showToast(t("eyeOnToast"));
+          runEyeDetectTick();
+        } catch (err) {
+          console.error("Eye tracking start failed:", err);
+          stopEyeTracking(true);
+          showToast(t("eyeErrToast"));
+        } finally {
+          eyeLoading = false;
+        }
+      }
+
+      let userDisabledEye = false;
+      let userDisabledVad = false;
+      let defaultsAttempted = false;
+
+      btnEye.addEventListener("click", () => {
+        if (eyeTrackEnabled) {
+          userDisabledEye = true;
+          stopEyeTracking(false);
+        } else {
+          userDisabledEye = false;
+          toggleEyeTracking();
+        }
+      });
+
+      function autoEnableDefaults() {
+        if (!userDisabledEye && !eyeTrackEnabled && !eyeLoading) {
+          toggleEyeTracking();
+        }
+        if (!userDisabledVad && !isAutoVadMode && ws && ws.readyState === WebSocket.OPEN) {
+          startAutoVad();
+        }
+        defaultsAttempted = true;
+      }
+
+      // Start eye-tracking immediately on load; Auto-VAD starts on WS open (with first-tap AudioContext unlock)
+      setTimeout(() => {
+        if (!defaultsAttempted) autoEnableDefaults();
+      }, 400);
+
+      window.addEventListener("pointerdown", () => {
+        if (vadCtx && vadCtx.state === "suspended") {
+          vadCtx.resume().catch(() => {});
+        }
+        if (!userDisabledEye && !eyeTrackEnabled && !eyeLoading) {
+          toggleEyeTracking();
+        }
+        if (!userDisabledVad && !isAutoVadMode && ws && ws.readyState === WebSocket.OPEN) {
+          startAutoVad();
+        }
+      }, { passive: true });
+
+      window.addEventListener("beforeunload", () => {
+        stopEyeTracking(true);
+        stopAutoVad(true);
+      });
+
+      // ================= Sakura Click Petals =================
+      const sCanvas = document.getElementById("sakura");
+      const sCtx = sCanvas.getContext("2d");
+      let petals = [];
+      let sRaf = null;
+      const COLORS = ["#ffd1dc", "#ffb7c5", "#ffe4ec", "#ffa6c1", "#ffc2d1"];
+
+      function resizeSakura() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        sCanvas.width = Math.floor(window.innerWidth * dpr);
+        sCanvas.height = Math.floor(window.innerHeight * dpr);
+        sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resizeSakura();
+      window.addEventListener("resize", resizeSakura, { passive: true });
+
+      function triggerSakuraBlizzard(mode) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        const rect = subtitleCard.getBoundingClientRect();
+        const topY = rect.height > 20 ? rect.top : h * 0.68;
+        const bandH = rect.height > 20 ? rect.height : h * 0.16;
+        const isOut = mode === "out";
+        const count = isOut ? 44 : 38;
+
+        for (let i = 0; i < count; i++) {
+          const spawnX = isOut
+            ? (rect.left + Math.random() * Math.max(rect.width, w * 0.85))
+            : (-20 + Math.random() * (w * 0.95));
+          const spawnY = topY - 12 + Math.random() * (bandH + 28);
+          petals.push({
+            x: spawnX,
+            y: spawnY,
+            vx: (isOut ? 2.6 : 1.9) + Math.random() * 3.4,
+            vy: (isOut ? -1.4 : -0.6) + Math.random() * 2.2,
+            gravity: 0.018 + Math.random() * 0.018,
+            maxVy: 1.4 + Math.random() * 1.1,
+            size: 5.5 + Math.random() * 6.5,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.14,
+            swayAmp: 0.7 + Math.random() * 1.1,
+            swayFreq: 0.05 + Math.random() * 0.05,
+            flipSpeed: 0.07 + Math.random() * 0.08,
+            phase: Math.random() * Math.PI * 2,
+            scaleX: 1,
+            scaleY: 1,
+            alpha: 0.98,
+            age: 0,
+            life: 58 + Math.floor(Math.random() * 34),
+          });
+        }
+        if (!sRaf) sRaf = requestAnimationFrame(tickSakura);
+      }
+
+      function spawnThemedParticles(x, y, shape, count) {
+        const palettes = {
+          heart: ["#ff6b9d", "#ff8fb8", "#ffb7d5", "#ff4d88", "#ffd1e3"],
+          star: ["#ffe45e", "#fff6a8", "#ffd166", "#ffb7d5", "#a8e6ff"],
+          anger: ["#ff4d5a", "#ff7582", "#ff2e4c"],
+        };
+        const pal = palettes[shape] || COLORS;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (shape === "heart" ? 0.7 : 1.2) + Math.random() * 2.2;
+          petals.push({
+            x: x + (Math.random() - 0.5) * 90,
+            y: y + (Math.random() - 0.5) * 60,
+            vx: Math.cos(angle) * speed,
+            vy: shape === "heart" ? (-1.2 - Math.random() * 1.4) : (Math.sin(angle) * speed - 1.5),
+            gravity: shape === "heart" ? -0.012 : 0.022,
+            maxVy: shape === "heart" ? 0.4 : 1.6,
+            size: shape === "heart" ? (7.5 + Math.random() * 6) : (shape === "anger" ? (9 + Math.random() * 4) : (6.5 + Math.random() * 5)),
+            color: pal[Math.floor(Math.random() * pal.length)],
+            shape,
+            rot: (Math.random() - 0.5) * 0.5,
+            vRot: shape === "star" ? (Math.random() - 0.5) * 0.12 : (Math.random() - 0.5) * 0.03,
+            swayAmp: shape === "heart" ? (0.5 + Math.random() * 0.8) : 0.35,
+            swayFreq: 0.04 + Math.random() * 0.04,
+            flipSpeed: shape === "petal" ? 0.05 : 0,
+            phase: Math.random() * Math.PI * 2,
+            scaleX: 1, scaleY: 1, alpha: 0.96, age: 0,
+            life: shape === "heart" ? (75 + Math.floor(Math.random() * 35)) : (52 + Math.floor(Math.random() * 26)),
+          });
+        }
+        if (!sRaf) sRaf = requestAnimationFrame(tickSakura);
+      }
+
+      function spawnSakura(x, y, customCount) {
+        const count = customCount || (9 + Math.floor(Math.random() * 5));
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 0.9 + Math.random() * 2.2;
+          petals.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            gravity: 0.03 + Math.random() * 0.02,
+            maxVy: 1.5 + Math.random() * 1.0,
+            size: 5.5 + Math.random() * 5,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.09,
+            swayAmp: 0.4 + Math.random() * 0.7,
+            swayFreq: 0.04 + Math.random() * 0.04,
+            flipSpeed: 0.05 + Math.random() * 0.06,
+            phase: Math.random() * Math.PI * 2,
+            scaleX: 1, scaleY: 1, alpha: 0.95, age: 0,
+            life: 70 + Math.floor(Math.random() * 40),
+          });
+        }
+        if (!sRaf) sRaf = requestAnimationFrame(tickSakura);
+      }
+
+      function tickSakura() {
+        sCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = petals.length - 1; i >= 0; i--) {
+          const p = petals[i];
+          p.age++;
+          p.vx *= 0.985;
+          p.vy = Math.min(p.vy + p.gravity, p.maxVy);
+          p.x += p.vx + Math.sin(p.age * p.swayFreq + p.phase) * p.swayAmp;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          p.scaleX = 0.55 + 0.45 * Math.cos(p.age * p.flipSpeed + p.phase);
+          p.scaleY = 0.75 + 0.25 * Math.sin(p.age * p.flipSpeed * 0.7 + p.phase);
+          if (p.age > p.life * 0.6) p.alpha = 1 - (p.age - p.life * 0.6) / (p.life * 0.4);
+          if (p.age >= p.life || p.alpha <= 0.01) {
+            petals.splice(i, 1);
+          } else {
+            sCtx.save();
+            sCtx.translate(p.x, p.y);
+            sCtx.rotate(p.rot);
+            if (!p.shape || p.shape === "petal") sCtx.scale(p.scaleX, p.scaleY);
+            sCtx.globalAlpha = Math.max(0, p.alpha);
+            const r = p.size;
+            sCtx.fillStyle = p.color;
+            if (p.shape === "heart") {
+              sCtx.shadowColor = p.color;
+              sCtx.shadowBlur = 10;
+              sCtx.beginPath();
+              sCtx.moveTo(0, r * 0.35);
+              sCtx.bezierCurveTo(-r * 1.1, -r * 0.35, -r * 0.65, -r * 1.15, 0, -r * 0.45);
+              sCtx.bezierCurveTo(r * 0.65, -r * 1.15, r * 1.1, -r * 0.35, 0, r * 0.35);
+              sCtx.closePath();
+              sCtx.fill();
+            } else if (p.shape === "star") {
+              sCtx.shadowColor = p.color;
+              sCtx.shadowBlur = 10;
+              drawFivePointStar(sCtx, 0, 0, r, r * 0.45, 0);
+            } else if (p.shape === "anger") {
+              // Classic anime cross-vein pop mark
+              sCtx.strokeStyle = p.color;
+              sCtx.lineWidth = 2.6;
+              sCtx.lineCap = "round";
+              const k = r * 0.55;
+              [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy]) => {
+                sCtx.beginPath();
+                sCtx.moveTo(sx * k * 0.25, sy * k);
+                sCtx.quadraticCurveTo(sx * k * 0.3, sy * k * 0.3, sx * k, sy * k * 0.25);
+                sCtx.stroke();
+              });
+            } else {
+              sCtx.beginPath();
+              sCtx.moveTo(0, r * 0.85);
+              sCtx.bezierCurveTo(-r * 0.95, r * 0.35, -r * 0.85, -r * 0.65, -r * 0.22, -r * 0.9);
+              sCtx.lineTo(0, -r * 0.58);
+              sCtx.lineTo(r * 0.22, -r * 0.9);
+              sCtx.bezierCurveTo(r * 0.85, -r * 0.65, r * 0.95, r * 0.35, 0, r * 0.85);
+              sCtx.closePath();
+              sCtx.fill();
+            }
+            sCtx.restore();
+          }
+        }
+        if (petals.length > 0) sRaf = requestAnimationFrame(tickSakura);
+        else sRaf = null;
+      }
+      // Apply saved/default UI language & sync Mao/Subtitle language preferences to backend
+      applyLanguage(currentLang, false);
+      syncBackendLangPrefs();
+
+      // Register Service Worker & handle native Android Chrome PWA install prompt
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+      let deferredInstallPrompt = null;
+      const btnInstallPwa = document.getElementById("btn-install-pwa");
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (btnInstallPwa) {
+          btnInstallPwa.textContent =
+            currentLang === "zh-TW" ? "📲 安裝成手機 App" :
+            currentLang === "en" ? "📲 Install App" : "📲 アプリをインストール";
+          btnInstallPwa.style.display = "block";
+        }
+      });
+      if (btnInstallPwa) {
+        btnInstallPwa.addEventListener("click", async () => {
+          if (!deferredInstallPrompt) return;
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+          btnInstallPwa.style.display = "none";
+          settingsMenu.classList.remove("open");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+

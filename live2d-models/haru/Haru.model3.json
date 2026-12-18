@@ -1,0 +1,3362 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "Haru.moc3",
+		"Textures": [
+			"Haru.2048/texture_00.png",
+			"Haru.2048/texture_01.png"
+		],
+		"Physics": "Haru.physics3.json",
+		"Pose": "Haru.pose3.json",
+		"DisplayInfo": "Haru.cdi3.json",
+		"Expressions": [
+			{
+				"Name": "F01",
+				"File": "expressions/F01.exp3.json"
+			},
+			{
+				"Name": "F02",
+				"File": "expressions/F02.exp3.json"
+			},
+			{
+				"Name": "F03",
+				"File": "expressions/F03.exp3.json"
+			},
+			{
+				"Name": "F04",
+				"File": "expressions/F04.exp3.json"
+			},
+			{
+				"Name": "F05",
+				"File": "expressions/F05.exp3.json"
+			},
+			{
+				"Name": "F06",
+				"File": "expressions/F06.exp3.json"
+			},
+			{
+				"Name": "F07",
+				"File": "expressions/F07.exp3.json"
+			},
+			{
+				"Name": "F08",
+				"File": "expressions/F08.exp3.json"
+			},
+			{
+				"Name": "F09",
+				"File": "expressions/F09.exp3.json"
+			},
+			{
+				"Name": "F10",
+				"File": "expressions/F10.exp3.json"
+			},
+			{
+				"Name": "F11",
+				"File": "expressions/F11.exp3.json"
+			},
+			{
+				"Name": "F12",
+				"File": "expressions/F12.exp3.json"
+			},
+			{
+				"Name": "F13",
+				"File": "expressions/F13.exp3.json"
+			},
+			{
+				"Name": "F14",
+				"File": "expressions/F14.exp3.json"
+			},
+			{
+				"Name": "F15",
+				"File": "expressions/F15.exp3.json"
+			},
+			{
+				"Name": "F16",
+				"File": "expressions/F16.exp3.json"
+			},
+			{
+				"Name": "F17",
+				"File": "expressions/F17.exp3.json"
+			},
+			{
+				"Name": "F18",
+				"File": "expressions/F18.exp3.json"
+			},
+			{
+				"Name": "F19",
+				"File": "expressions/F19.exp3.json"
+			},
+			{
+				"Name": "F20",
+				"File": "expressions/F20.exp3.json"
+			},
+			{
+				"Name": "F21",
+				"File": "expressions/F21.exp3.json"
+			},
+			{
+				"Name": "F22",
+				"File": "expressions/F22.exp3.json"
+			},
+			{
+				"Name": "F23",
+				"File": "expressions/F23.exp3.json"
+			},
+			{
+				"Name": "F24",
+				"File": "expressions/F24.exp3.json"
+			},
+			{
+				"Name": "F25",
+				"File": "expressions/F25.exp3.json"
+			},
+			{
+				"Name": "F26",
+				"File": "expressions/F26.exp3.json"
+			},
+			{
+				"Name": "F27",
+				"File": "expressions/F27.exp3.json"
+			},
+			{
+				"Name": "F28",
+				"File": "expressions/F28.exp3.json"
+			},
+			{
+				"Name": "F29",
+				"File": "expressions/F29.exp3.json"
+			},
+			{
+				"Name": "F30",
+				"File": "expressions/F30.exp3.json"
+			},
+			{
+				"Name": "F031",
+				"File": "expressions/F031.exp3.json"
+			},
+			{
+				"Name": "F032",
+				"File": "expressions/F032.exp3.json"
+			},
+			{
+				"Name": "F033",
+				"File": "expressions/F033.exp3.json"
+			},
+			{
+				"Name": "F034",
+				"File": "expressions/F034.exp3.json"
+			},
+			{
+				"Name": "F035",
+				"File": "expressions/F035.exp3.json"
+			},
+			{
+				"Name": "F036",
+				"File": "expressions/F036.exp3.json"
+			},
+			{
+				"Name": "F037",
+				"File": "expressions/F037.exp3.json"
+			},
+			{
+				"Name": "F038",
+				"File": "expressions/F038.exp3.json"
+			},
+			{
+				"Name": "F039",
+				"File": "expressions/F039.exp3.json"
+			},
+			{
+				"Name": "F040",
+				"File": "expressions/F040.exp3.json"
+			},
+			{
+				"Name": "F041",
+				"File": "expressions/F041.exp3.json"
+			},
+			{
+				"Name": "F042",
+				"File": "expressions/F042.exp3.json"
+			},
+			{
+				"Name": "F043",
+				"File": "expressions/F043.exp3.json"
+			},
+			{
+				"Name": "F044",
+				"File": "expressions/F044.exp3.json"
+			},
+			{
+				"Name": "F045",
+				"File": "expressions/F045.exp3.json"
+			},
+			{
+				"Name": "F046",
+				"File": "expressions/F046.exp3.json"
+			},
+			{
+				"Name": "F047",
+				"File": "expressions/F047.exp3.json"
+			},
+			{
+				"Name": "F048",
+				"File": "expressions/F048.exp3.json"
+			},
+			{
+				"Name": "F049",
+				"File": "expressions/F049.exp3.json"
+			},
+			{
+				"Name": "F050",
+				"File": "expressions/F050.exp3.json"
+			},
+			{
+				"Name": "F051",
+				"File": "expressions/F051.exp3.json"
+			},
+			{
+				"Name": "F052",
+				"File": "expressions/F052.exp3.json"
+			},
+			{
+				"Name": "F053",
+				"File": "expressions/F053.exp3.json"
+			},
+			{
+				"Name": "F054",
+				"File": "expressions/F054.exp3.json"
+			},
+			{
+				"Name": "F055",
+				"File": "expressions/F055.exp3.json"
+			},
+			{
+				"Name": "F056",
+				"File": "expressions/F056.exp3.json"
+			},
+			{
+				"Name": "F057",
+				"File": "expressions/F057.exp3.json"
+			},
+			{
+				"Name": "F058",
+				"File": "expressions/F058.exp3.json"
+			},
+			{
+				"Name": "F059",
+				"File": "expressions/F059.exp3.json"
+			},
+			{
+				"Name": "F060",
+				"File": "expressions/F060.exp3.json"
+			},
+			{
+				"Name": "F061",
+				"File": "expressions/F061.exp3.json"
+			},
+			{
+				"Name": "F062",
+				"File": "expressions/F062.exp3.json"
+			},
+			{
+				"Name": "F063",
+				"File": "expressions/F063.exp3.json"
+			},
+			{
+				"Name": "F064",
+				"File": "expressions/F064.exp3.json"
+			},
+			{
+				"Name": "F065",
+				"File": "expressions/F065.exp3.json"
+			},
+			{
+				"Name": "F066",
+				"File": "expressions/F066.exp3.json"
+			},
+			{
+				"Name": "F067",
+				"File": "expressions/F067.exp3.json"
+			},
+			{
+				"Name": "F068",
+				"File": "expressions/F068.exp3.json"
+			},
+			{
+				"Name": "F069",
+				"File": "expressions/F069.exp3.json"
+			},
+			{
+				"Name": "F070",
+				"File": "expressions/F070.exp3.json"
+			},
+			{
+				"Name": "F071",
+				"File": "expressions/F071.exp3.json"
+			},
+			{
+				"Name": "F072",
+				"File": "expressions/F072.exp3.json"
+			},
+			{
+				"Name": "F073",
+				"File": "expressions/F073.exp3.json"
+			},
+			{
+				"Name": "F074",
+				"File": "expressions/F074.exp3.json"
+			},
+			{
+				"Name": "F075",
+				"File": "expressions/F075.exp3.json"
+			},
+			{
+				"Name": "F076",
+				"File": "expressions/F076.exp3.json"
+			},
+			{
+				"Name": "F077",
+				"File": "expressions/F077.exp3.json"
+			},
+			{
+				"Name": "F078",
+				"File": "expressions/F078.exp3.json"
+			},
+			{
+				"Name": "F079",
+				"File": "expressions/F079.exp3.json"
+			},
+			{
+				"Name": "F080",
+				"File": "expressions/F080.exp3.json"
+			},
+			{
+				"Name": "F081",
+				"File": "expressions/F081.exp3.json"
+			},
+			{
+				"Name": "F082",
+				"File": "expressions/F082.exp3.json"
+			},
+			{
+				"Name": "F083",
+				"File": "expressions/F083.exp3.json"
+			},
+			{
+				"Name": "F084",
+				"File": "expressions/F084.exp3.json"
+			},
+			{
+				"Name": "F085",
+				"File": "expressions/F085.exp3.json"
+			},
+			{
+				"Name": "F086",
+				"File": "expressions/F086.exp3.json"
+			},
+			{
+				"Name": "F087",
+				"File": "expressions/F087.exp3.json"
+			},
+			{
+				"Name": "F088",
+				"File": "expressions/F088.exp3.json"
+			},
+			{
+				"Name": "F089",
+				"File": "expressions/F089.exp3.json"
+			},
+			{
+				"Name": "F090",
+				"File": "expressions/F090.exp3.json"
+			},
+			{
+				"Name": "F091",
+				"File": "expressions/F091.exp3.json"
+			},
+			{
+				"Name": "F092",
+				"File": "expressions/F092.exp3.json"
+			},
+			{
+				"Name": "F093",
+				"File": "expressions/F093.exp3.json"
+			},
+			{
+				"Name": "F094",
+				"File": "expressions/F094.exp3.json"
+			},
+			{
+				"Name": "F095",
+				"File": "expressions/F095.exp3.json"
+			},
+			{
+				"Name": "F096",
+				"File": "expressions/F096.exp3.json"
+			},
+			{
+				"Name": "F097",
+				"File": "expressions/F097.exp3.json"
+			},
+			{
+				"Name": "F098",
+				"File": "expressions/F098.exp3.json"
+			},
+			{
+				"Name": "F099",
+				"File": "expressions/F099.exp3.json"
+			},
+			{
+				"Name": "F100",
+				"File": "expressions/F100.exp3.json"
+			},
+			{
+				"Name": "F101",
+				"File": "expressions/F101.exp3.json"
+			},
+			{
+				"Name": "F102",
+				"File": "expressions/F102.exp3.json"
+			},
+			{
+				"Name": "F103",
+				"File": "expressions/F103.exp3.json"
+			},
+			{
+				"Name": "F104",
+				"File": "expressions/F104.exp3.json"
+			},
+			{
+				"Name": "F105",
+				"File": "expressions/F105.exp3.json"
+			},
+			{
+				"Name": "F106",
+				"File": "expressions/F106.exp3.json"
+			},
+			{
+				"Name": "F107",
+				"File": "expressions/F107.exp3.json"
+			},
+			{
+				"Name": "F108",
+				"File": "expressions/F108.exp3.json"
+			},
+			{
+				"Name": "F109",
+				"File": "expressions/F109.exp3.json"
+			},
+			{
+				"Name": "F110",
+				"File": "expressions/F110.exp3.json"
+			},
+			{
+				"Name": "F111",
+				"File": "expressions/F111.exp3.json"
+			},
+			{
+				"Name": "F112",
+				"File": "expressions/F112.exp3.json"
+			},
+			{
+				"Name": "F113",
+				"File": "expressions/F113.exp3.json"
+			},
+			{
+				"Name": "F114",
+				"File": "expressions/F114.exp3.json"
+			},
+			{
+				"Name": "F115",
+				"File": "expressions/F115.exp3.json"
+			},
+			{
+				"Name": "F116",
+				"File": "expressions/F116.exp3.json"
+			},
+			{
+				"Name": "F117",
+				"File": "expressions/F117.exp3.json"
+			},
+			{
+				"Name": "F118",
+				"File": "expressions/F118.exp3.json"
+			},
+			{
+				"Name": "F119",
+				"File": "expressions/F119.exp3.json"
+			},
+			{
+				"Name": "F120",
+				"File": "expressions/F120.exp3.json"
+			}
+		],
+		"Motions": {
+			"Idle": [
+				{
+					"File": "motions/haru_g_idle.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m01.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m02.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m03.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m04.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m05.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m06.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m07.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m08.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m09.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m10.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m11.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m12.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m13.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m14.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m15.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m16.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m17.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m18.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m19.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m20.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m21.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m22.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m23.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m24.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m25.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				},
+				{
+					"File": "motions/haru_g_m26.motion3.json",
+					"FadeInTime": 0.5,
+					"FadeOutTime": 0.5
+				}
+			],
+			"TapBody": [
+				{
+					"File": "motions/haru_g_m01.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m02.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m03.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m04.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m05.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m06.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m07.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m08.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m09.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m10.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m11.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m12.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m13.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m14.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m15.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m16.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m17.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m18.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m19.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m20.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m21.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m22.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m23.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m24.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m25.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/haru_g_m26.motion3.json",
+					"FadeInTime": 0.4,
+					"FadeOutTime": 0.4
+				}
+			],
+			"ElectricShock": [
+				{
+					"File": "motions/haru_g_shock.motion3.json",
+					"FadeInTime": 0.08,
+					"FadeOutTime": 0.45
+				}
+			],
+			"DozeOff": [
+				{
+					"File": "motions/haru_g_doze.motion3.json",
+					"FadeInTime": 0.55,
+					"FadeOutTime": 0.55
+				}
+			],
+			"HappyBounce": [
+				{
+					"File": "motions/ext/haru_ext_happybounce_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_happybounce_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"ExcitedCheer": [
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_excitedcheer_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"LaughShake": [
+				{
+					"File": "motions/ext/haru_ext_laughshake_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_laughshake_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"ShyFidget": [
+				{
+					"File": "motions/ext/haru_ext_shyfidget_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shyfidget_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"LoveSway": [
+				{
+					"File": "motions/ext/haru_ext_lovesway_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_lovesway_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"SmugPose": [
+				{
+					"File": "motions/ext/haru_ext_smugpose_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_smugpose_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"ProudChest": [
+				{
+					"File": "motions/ext/haru_ext_proudchest_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_proudchest_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"AngryStomp": [
+				{
+					"File": "motions/ext/haru_ext_angrystomp_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_angrystomp_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"PoutTurnAway": [
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_poutturnaway_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"SadSlump": [
+				{
+					"File": "motions/ext/haru_ext_sadslump_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sadslump_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"ScaredTremble": [
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_scaredtremble_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"SurprisedJump": [
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_surprisedjump_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"CuriousLean": [
+				{
+					"File": "motions/ext/haru_ext_curiouslean_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_curiouslean_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"ThinkTilt": [
+				{
+					"File": "motions/ext/haru_ext_thinktilt_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_thinktilt_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"NodAgree": [
+				{
+					"File": "motions/ext/haru_ext_nodagree_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_nodagree_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"ShakeNo": [
+				{
+					"File": "motions/ext/haru_ext_shakeno_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_shakeno_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"WaveGreet": [
+				{
+					"File": "motions/ext/haru_ext_wavegreet_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_wavegreet_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"StretchRelax": [
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_stretchrelax_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"SleepyNod": [
+				{
+					"File": "motions/ext/haru_ext_sleepynod_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_sleepynod_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"CalmIdle": [
+				{
+					"File": "motions/ext/haru_ext_calmidle_01.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_02.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_03.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_04.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_05.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_06.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_07.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_08.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_09.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_10.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_11.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_12.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_13.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_14.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_15.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_16.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_17.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_18.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_19.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_20.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_21.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_22.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_23.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_24.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				},
+				{
+					"File": "motions/ext/haru_ext_calmidle_25.motion3.json",
+					"FadeInTime": 0.35,
+					"FadeOutTime": 0.4
+				}
+			],
+			"DizzySpin": [
+				{
+					"File": "motions/haru_g_dizzy.motion3.json",
+					"FadeInTime": 0.12,
+					"FadeOutTime": 0.5
+				}
+			],
+			"WakeUpRub": [
+				{
+					"File": "motions/haru_g_wakeup_rub.motion3.json",
+					"FadeInTime": 0.1,
+					"FadeOutTime": 0.4
+				}
+			]
+		},
+		"UserData": "Haru.userdata3.json"
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeLOpen",
+				"ParamEyeROpen"
+			]
+		},
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": [
+				"ParamMouthOpenY"
+			]
+		}
+	],
+	"HitAreas": [
+		{
+			"Id": "HitArea",
+			"Name": "Head"
+		},
+		{
+			"Id": "HitArea2",
+			"Name": "Body"
+		}
+	]
+}
